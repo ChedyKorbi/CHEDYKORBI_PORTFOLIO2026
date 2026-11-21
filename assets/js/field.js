@@ -1,0 +1,269 @@
+/* The latent field: one GPU point cloud behind the whole page.
+   Every section names a shape (data-field) and the cloud morphs between them with the scroll:
+   cloud     — an embedding space, one cluster per project
+   landscape — a loss surface, with gradient descent finding its minimum
+   layers    — a neural network, nodes and the weights between them
+   stars     — deep space, drifting past while the work is on screen
+   ring      — the portal at the end, where the conversation starts
+   Positions are baked once; the vertex shader blends two of them, staggered per particle. */
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+
+const canvas = document.getElementById('field');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = matchMedia('(max-width: 760px)').matches;
+const N = phone ? 11000 : 24000;
+const SHAPES = ['cloud', 'landscape', 'layers', 'stars', 'ring'];
+
+let seed = 1234567;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const shift = phone ? 0 : 3.6;
+
+/* ---------- shapes ---------- */
+const cloud = new Float32Array(N * 3);
+{ // fifteen clusters on a loose galactic disk, the six main projects heavier
+  const K = 15, centres = [], weights = [];
+  for (let k = 0; k < K; k++) {
+    const a = k * 2.399 + 0.4, r = 1.4 + Math.sqrt(k / K) * 5.2;
+    centres.push([Math.cos(a) * r, (rnd() - .5) * 3.2, Math.sin(a) * r * 0.75]);
+    weights.push(k < 6 ? 2.2 : 1);
+  }
+  const tot = weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < N; i++) {
+    let x, y, z;
+    if (rnd() < 0.16) { // a faint halo
+      const r = 2 + rnd() * 8.5, t = rnd() * Math.PI * 2, p = Math.acos(2 * rnd() - 1);
+      x = r * Math.sin(p) * Math.cos(t); y = r * Math.cos(p) * 0.55; z = r * Math.sin(p) * Math.sin(t);
+    } else {
+      let pick = rnd() * tot, k = 0; while ((pick -= weights[k]) > 0) k++;
+      const s = k < 6 ? 0.62 : 0.4;
+      [x, y, z] = centres[k].map(c => c + gauss() * s);
+    }
+    cloud.set([x + shift, y, z], i * 3);
+  }
+}
+
+const loss = (x, z) => -2.6 * Math.exp(-((x - 2.4) ** 2 + (z + 1.2) ** 2) / 5) - 1.5 * Math.exp(-((x + 3.2) ** 2 + (z - 2.6) ** 2) / 3.5)
+  + 0.55 * Math.sin(x * 0.75) * Math.cos(z * 0.62) + 0.018 * (x * x + z * z);
+const tilt = (x, y, z) => { const c = Math.cos(0.62), s = Math.sin(0.62); return [x, y * c - z * s - 1.2, y * s + z * c]; };
+const landscape = new Float32Array(N * 3);
+{
+  const side = Math.floor(Math.sqrt(N));
+  for (let i = 0; i < N; i++) {
+    const gx = (i % side) / side, gz = Math.floor(i / side) / side;
+    const x = (gx - .5) * 20 + (rnd() - .5) * 0.06, z = (gz - .5) * 16 + (rnd() - .5) * 0.06;
+    const p = tilt(x, loss(x, z) * 1.25, z);
+    landscape.set([p[0] + shift * 0.4, p[1], p[2]], i * 3);
+  }
+}
+// the descent: plain gradient steps from a high, unlucky start
+const path = [];
+{
+  let x = -7.4, z = -5.6;
+  for (let s = 0; s < 420; s++) {
+    const e = 1e-3, gx = (loss(x + e, z) - loss(x - e, z)) / (2 * e), gz = (loss(x, z + e) - loss(x, z - e)) / (2 * e);
+    const p = tilt(x, loss(x, z) * 1.25 + 0.12, z); path.push(p[0] + shift * 0.4, p[1], p[2]);
+    x -= gx * 0.09; z -= gz * 0.09;
+  }
+}
+
+const layers = new Float32Array(N * 3);
+{
+  const sizes = [5, 8, 11, 11, 8, 4], nodes = [];
+  sizes.forEach((n, l) => { for (let j = 0; j < n; j++) nodes.push([(l - 2.5) * 3.1, (j - (n - 1) / 2) * 1.05, (rnd() - .5) * 1.4, l]); });
+  const edges = [];
+  nodes.forEach(a => nodes.forEach(b => { if (b[3] === a[3] + 1) edges.push([a, b]); }));
+  const nodeShare = Math.floor(N * 0.22);
+  for (let i = 0; i < N; i++) {
+    let p;
+    if (i < nodeShare) { const n = nodes[i % nodes.length]; p = [n[0] + gauss() * .12, n[1] + gauss() * .12, n[2] + gauss() * .12]; }
+    else { const [a, b] = edges[Math.floor(rnd() * edges.length)]; const t = rnd(); p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t].map(v => v + gauss() * 0.015); }
+    layers.set([p[0] * 0.8 - shift * 0.75, p[1] * 0.9, p[2]], i * 3);
+  }
+}
+
+const stars = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) stars.set([(rnd() - .5) * 64, (rnd() - .5) * 38, rnd() * -60 + 14], i * 3);
+
+const ring = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) {
+  const a = rnd() * Math.PI * 2;
+  let r, z;
+  if (rnd() < 0.68) { r = 5.6 + gauss() * 0.32; z = gauss() * 0.32; }
+  else { const t = rnd(); r = 0.4 + t * 5; z = gauss() * 0.08; } // the inward spiral
+  const sp = rnd() < 0.68 ? 0 : (5.4 - r) * 0.9;
+  ring.set([Math.cos(a + sp) * r, Math.sin(a + sp) * r * 1, z], i * 3);
+}
+
+const seeds = new Float32Array(N);
+for (let i = 0; i < N; i++) seeds[i] = rnd();
+
+/* ---------- GL ---------- */
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' }); }
+catch { canvas.remove(); throw new Error('no webgl'); }
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+camera.position.set(0, 0, 18);
+
+const geo = new THREE.BufferGeometry();
+const SRC = { cloud, landscape, layers, stars, ring };
+SHAPES.forEach(k => geo.setAttribute('p_' + k, new THREE.BufferAttribute(SRC[k], 3)));
+geo.setAttribute('position', new THREE.BufferAttribute(cloud, 3));
+geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
+
+const uniforms = {
+  uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uProg: { value: 0 },
+  uMouse: { value: new THREE.Vector2(9, 9) }, uAspect: { value: 1 }, uPixel: { value: 1 },
+  uAlpha: { value: 1 }, uSize: { value: phone ? 1.25 : 1 },
+  uIce: { value: new THREE.Color('#a6ecff') }, uViolet: { value: new THREE.Color('#8d7bff') }
+};
+const pick = SHAPES.map((k, i) => `if(s==${i}) return p_${k};`).join('');
+const mat = new THREE.ShaderMaterial({
+  uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    ${SHAPES.map(k => `attribute vec3 p_${k};`).join('')}
+    attribute float aSeed;
+    uniform float uTime, uProg, uAspect, uPixel, uSize, uFrom, uTo;
+    uniform vec2 uMouse;
+    uniform vec3 uIce, uViolet;
+    varying vec3 vColor; varying float vA;
+    vec3 shape(int s){ ${pick} return p_cloud; }
+    vec3 motion(int s, vec3 p){
+      if(s==3){ p.z = mod(p.z + uTime*2.2 + 46.0, 60.0) - 46.0; }
+      if(s==4){ float a = uTime*0.12 + (6.0 - length(p.xy))*0.05*sin(uTime*.3); float c=cos(a), si=sin(a); p.xy = mat2(c,-si,si,c)*p.xy; }
+      if(s==0 || s==2){ float a = uTime*(s==0?0.05:0.025); float c=cos(a), si=sin(a); float ox = s==0? ${shift.toFixed(2)} : ${(-shift * .75).toFixed(2)}; p.x-=ox; p.xz = mat2(c,-si,si,c)*p.xz; p.x+=ox; }
+      return p;
+    }
+    void main(){
+      int f = int(uFrom), t = int(uTo);
+      float k = clamp((uProg - aSeed*0.35)/0.65, 0.0, 1.0);
+      k = k*k*(3.0-2.0*k);
+      vec3 a = motion(f, shape(f)), b = motion(t, shape(t));
+      vec3 p = mix(a, b, k);
+      // in flight, particles lift off their path a little
+      p += sin(vec3(aSeed*40.0, aSeed*57.0, aSeed*23.0) + uTime*0.6) * (0.07 + 1.4*k*(1.0-k));
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      vec4 clip = projectionMatrix * mv;
+      vec2 ndc = clip.xy/clip.w;
+      vec2 d = (ndc - uMouse) * vec2(uAspect, 1.0);
+      float l = length(d);
+      float push = smoothstep(0.32, 0.0, l) * 0.12;
+      ndc += normalize(d + 1e-5) * push / vec2(uAspect, 1.0);
+      clip.xy = ndc*clip.w;
+      gl_Position = clip;
+      float spark = step(0.985, aSeed);
+      gl_PointSize = uSize * uPixel * (2.2 + aSeed*2.6 + spark*3.0) * (16.0 / -mv.z);
+      float h = smoothstep(-5.0, 5.0, p.y + aSeed*3.0 - 1.5);
+      vColor = mix(uViolet, uIce, h);
+      vColor = mix(vColor, vec3(1.0), spark*0.8 + push*4.0);
+      vA = (0.38 + aSeed*0.5) * clamp(1.0 - (-mv.z - 22.0)/40.0, 0.12, 1.0);
+    }`,
+  fragmentShader: `
+    uniform float uAlpha;
+    varying vec3 vColor; varying float vA;
+    void main(){
+      float r = length(gl_PointCoord - 0.5);
+      float a = smoothstep(0.5, 0.0, r);
+      gl_FragColor = vec4(vColor, a*a*vA*uAlpha);
+    }`
+});
+const points = new THREE.Points(geo, mat);
+points.frustumCulled = false;
+scene.add(points);
+
+/* the descent path, drawn on the loss surface */
+const pg = new THREE.BufferGeometry();
+pg.setAttribute('position', new THREE.Float32BufferAttribute(path, 3));
+const idx = new Float32Array(path.length / 3).map((_, i) => i / (path.length / 3));
+pg.setAttribute('aI', new THREE.BufferAttribute(idx, 1));
+const pathU = { uHead: { value: 0 }, uAlpha: { value: 0 }, uPixel: uniforms.uPixel };
+const pathMat = new THREE.ShaderMaterial({
+  uniforms: pathU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute float aI; uniform float uHead, uPixel; varying float vA;
+    void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv;
+      float behind = uHead - aI; vA = step(0.0, behind) * (0.25 + 0.75*exp(-behind*10.0));
+      float head = smoothstep(0.012, 0.0, abs(behind));
+      gl_PointSize = uPixel*(3.0 + head*16.0)*(16.0 / -mv.z); }`,
+  fragmentShader: `uniform float uAlpha; varying float vA;
+    void main(){ float r = length(gl_PointCoord-0.5); float a = smoothstep(0.5,0.0,r);
+      gl_FragColor = vec4(vec3(0.85,0.97,1.0), a*vA*uAlpha); }`
+});
+const pathPts = new THREE.Points(pg, pathMat);
+pathPts.frustumCulled = false;
+scene.add(pathPts);
+
+/* ---------- size ---------- */
+const size = () => {
+  const w = innerWidth, h = innerHeight, dpr = Math.min(phone ? 1.5 : 1.75, devicePixelRatio || 1);
+  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  uniforms.uAspect.value = w / h; uniforms.uPixel.value = dpr * Math.min(1.25, h / 900);
+};
+size(); addEventListener('resize', size);
+
+/* ---------- scroll → shape ---------- */
+const secs = [...document.querySelectorAll('[data-field]')].map(el => ({ el, f: el.dataset.field }));
+const idOf = f => Math.max(0, SHAPES.indexOf(f === 'off' ? 'stars' : f));
+const alphaOf = f => f === 'off' ? 0 : f === 'stars' ? 0.75 : (phone && f === 'layers') ? 0.35 : 1;
+let state = { from: 0, to: 0, prog: 0, alpha: 1, land: 0 };
+const readScroll = () => {
+  const vh = innerHeight, c = vh * 0.5;
+  const rects = secs.map(s => s.el.getBoundingClientRect());
+  let i = rects.findIndex(r => r.top <= c && r.bottom > c);
+  if (i < 0) i = rects[0].top > c ? 0 : secs.length - 1;
+  const cur = secs[i], next = secs[i + 1];
+  let from = cur.f, to = cur.f, prog = 0;
+  if (next) { // morph across the last 0.7 screen of a section
+    const r = rects[i];
+    const p = Math.min(1, Math.max(0, (c - (r.bottom - vh * 0.7)) / (vh * 0.7)));
+    if (p > 0) { to = next.f; prog = p; }
+  }
+  const al = alphaOf(from) + (alphaOf(to) - alphaOf(from)) * prog;
+  const land = (from === 'landscape' ? 1 - prog : 0) + (to === 'landscape' ? prog : 0);
+  return { from: idOf(from), to: idOf(to), prog, alpha: al, land };
+};
+
+let mx = 9, my = 9, tmx = 9, tmy = 9;
+addEventListener('pointermove', e => { tmx = e.clientX / innerWidth * 2 - 1; tmy = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
+document.addEventListener('pointerleave', () => { tmx = 9; tmy = 9; });
+
+/* ---------- loop ---------- */
+let t0 = performance.now(), visible = true, raf = 0, last = 0;
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) kick(); });
+const frame = now => {
+  raf = 0;
+  const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+  const target = readScroll();
+  // follow the scroll, eased; snap when the pair changes so nothing jumps
+  if (target.from !== state.from || target.to !== state.to) {
+    const shown = state.prog < 0.5 ? state.from : state.to;
+    state.prog = shown === target.to ? 1 : 0;
+    state.from = target.from; state.to = target.to;
+  }
+  const e = reduce ? 1 : 1 - Math.pow(0.001, dt);
+  state.prog += (target.prog - state.prog) * e;
+  state.alpha += (target.alpha - state.alpha) * e;
+  state.land += (target.land - state.land) * e;
+  uniforms.uFrom.value = state.from; uniforms.uTo.value = state.to; uniforms.uProg.value = state.prog;
+  uniforms.uAlpha.value = state.alpha;
+  const time = reduce ? 0 : (now - t0) / 1000;
+  uniforms.uTime.value = time;
+  mx += ((tmx > 5 ? 9 : tmx) - mx) * 0.08; my += ((tmy > 5 ? 9 : tmy) - my) * 0.08;
+  uniforms.uMouse.value.set(mx, my);
+  pathU.uAlpha.value = state.land * state.alpha; pathU.uHead.value = reduce ? 1 : ((time * 0.11) % 1.25);
+  pathPts.visible = state.land > 0.01;
+  const px = Math.abs(mx) < 2 ? mx : 0, py = Math.abs(my) < 2 ? my : 0;
+  camera.position.x += (px * 0.9 - camera.position.x) * 0.04;
+  camera.position.y += (py * 0.6 - camera.position.y) * 0.04;
+  camera.lookAt(0, 0, 0);
+  points.visible = state.alpha > 0.01;
+  if (points.visible || pathPts.visible) renderer.render(scene, camera);
+  else renderer.clear();
+  if (visible && !reduce) raf = requestAnimationFrame(frame);
+};
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+if (reduce) { addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); }
+kick();
+document.documentElement.classList.add('field-on');

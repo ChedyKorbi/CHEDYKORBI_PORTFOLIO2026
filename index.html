@@ -3,439 +3,419 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Chedy Korbi — AI &amp; Big Data Engineer</title>
-<meta name="description" content="Chedy Korbi, AI &amp; Big Data engineering student at Polytech International, Tunis. Calibrated ML systems, grounded LLMs and computer vision: FinSight AI, AERIS, GroundedDocs, CourtVision, RaceDeck F1 and BurgerVision."/>
-<meta name="theme-color" content="#040507"/>
-<meta property="og:title" content="Chedy Korbi — AI &amp; Big Data Engineer"/>
-<meta property="og:description" content="Machine-learning systems that show their evidence."/>
+<title>Chedy Korbi — AI/ML Engineer</title>
+<meta name="description" content="Chedy Korbi, AI/ML engineer and full-stack builder in Tunis: machine learning, computer vision and LLM systems, plus the web and mobile apps around them."/>
+<meta name="theme-color" content="#050608"/>
+<meta property="og:title" content="Chedy Korbi — AI/ML Engineer"/>
+<meta property="og:description" content="Machine learning that shows its evidence."/>
 <meta property="og:image" content="assets/chedy-portrait.jpg"/>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..700&family=Cormorant+Garamond:ital,wght@1,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/css/site.css"/>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script type="module" src="assets/js/field.js"></script>
+<script type="module" src="assets/js/map3d.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
+
+<!-- loader: the name decodes, then the curtain lifts -->
+<div class="loader" aria-hidden="true">
+  <div class="loader-name"><span data-decode>CHEDY KORBI</span></div>
+  <div class="loader-meta"><span data-decode>AI · ML · LLM · WEB · MOBILE</span><span class="loader-pct">000</span></div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<canvas id="field" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i><span></span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
 
 <header class="nav" aria-label="Main">
-  <a class="wordmark" href="#top" aria-label="Chedy Korbi, back to top"><i aria-hidden="true"></i>Chedy Korbi</a>
+  <a class="mark" href="#top" aria-label="Chedy Korbi, back to top"><b>CK</b><span>Chedy Korbi</span></a>
   <nav aria-label="Sections">
     <ul>
       <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#stack">Skills</a></li>
+      <li><a href="#search">Search</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
   </nav>
-  <a class="btn btn-solid btn-sm" href="mailto:chedykorbi2021@gmail.com?subject=Hello%20Chedy">Get in touch</a>
-  <button class="nav-menu btn btn-glass btn-sm" type="button" aria-expanded="false">Menu</button>
+  <div class="nav-end">
+    <span class="nav-status"><i></i>Open to AI/ML roles</span>
+    <a class="pill" href="#contact" data-magnetic>Contact</a>
+  </div>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
 </header>
+<div class="menu" id="menu" hidden>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#stack">Skills</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#search">Search</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p><a href="CV_ChedyKorbi_EN.pdf" download>CV in English ↓</a> <a href="CV_ChedyKorbi_FR.pdf" download>CV en français ↓</a></p>
+</div>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-sky" aria-hidden="true">
-      <canvas id="stars"></canvas>
-      <div class="beam"></div>
-      <div class="beam b2"></div>
-      <div class="halo"></div>
-      <div class="arc a1"></div>
-      <div class="arc a2"></div>
-      <div class="hero-vignette"></div>
-    </div>
-    <div class="hero-copy">
-      <h1 id="hero-title"><span class="w">Chedy</span> <span class="w">Korbi</span></h1>
-      <p class="hero-lede" data-in><strong>AI &amp; Big Data engineering student at Polytech International.</strong> I build machine-learning systems that show their evidence: calibrated models, grounded LLMs and computer vision.</p>
-      <div class="hero-actions" data-in>
-        <a class="btn btn-solid" href="#work">See the work <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-glass" href="CV_ChedyKorbi_EN.pdf" download>Download CV</a>
+
+  <!-- 01 HERO: the latent sphere -->
+  <section class="hero" aria-labelledby="hero-title" data-field="cloud" data-hud="Index">
+    <div class="hero-top">
+      <p class="hero-claim" data-split>AI/ML engineer and <em>full-stack builder.</em></p>
+      <div class="hero-meta">
+        <p>I design and build AI products: machine learning, computer vision and LLM systems, plus the web and mobile apps that put them in people's hands. Six internships, freelance clients in Tunisia and Europe, fifteen projects with their results on the page.</p>
+        <div class="hero-acts">
+          <a class="btn" href="#work" data-magnetic><span>Explore the work</span></a>
+          <a class="btn btn-ghost" href="CV_ChedyKorbi_EN.pdf" download data-magnetic><span>Download CV</span></a>
+        </div>
       </div>
     </div>
-    <div class="rays" aria-hidden="true">
-      <span class="ray" style="--h:96%;--d:3.1s"></span>
-      <span class="ray" style="--h:72%;--d:3.8s;--delay:-1.2s"></span>
-      <span class="ray" style="--h:88%;--d:2.9s;--delay:-.6s"></span>
-      <span class="ray" style="--h:58%;--d:4.2s;--delay:-2s"></span>
-      <span class="ray" style="--h:80%;--d:3.4s;--delay:-1.6s"></span>
-      <span class="ray" style="--h:66%;--d:3.6s;--delay:-.3s"></span>
-      <span class="ray" style="--h:84%;--d:3.2s;--delay:-2.4s"></span>
-    </div>
-    <div class="ribbon" data-in>
-      <div class="ribbon-tabs" role="tablist" aria-label="One headline result per project">
-        <button role="tab" type="button" data-value="96.3%" data-note="faithfulness: answers checked claim by claim against their cited passage" data-href="project-groundeddocs-case-study.html">GroundedDocs</button>
-        <button role="tab" type="button" data-value="0.866" data-note="PR-AUC on the ULB credit-card fraud benchmark, calibrated and cost-thresholded" data-href="project-finsight-case-study.html">FinSight AI</button>
-        <button role="tab" type="button" data-value="0.89" data-note="AUROC for heart-disease risk on a locked test set, clinician stays in charge" data-href="project-aeris-case-study.html">AERIS</button>
-        <button role="tab" type="button" data-value="0.695 ft" data-note="median error placing NBA players on the court from broadcast video" data-href="project-courtvision-case-study.html">CourtVision</button>
-        <button role="tab" type="button" data-value="1.33 s" data-note="race-pace error, leave-one-round-out, against an 11.31 s baseline" data-href="project-racedeck-case-study.html">RaceDeck F1</button>
-        <button role="tab" type="button" data-value="26/28" data-note="correct assembly verdicts on held-out kitchen videos, zero false approvals" data-href="project-burgervision-case-study.html">BurgerVision</button>
-        <button role="tab" type="button" data-value="20 Hz" data-note="safety rules run on the ESP32 itself, with no network, and the device can refuse a command" data-href="project-sentinel-case-study.html">SENTINEL</button>
+    <h1 id="hero-title" class="hero-name" aria-label="Chedy Korbi"><span class="hn-line" aria-hidden="true">Chedy</span><span class="hn-line" aria-hidden="true">Korbi</span></h1>
+    <div class="hero-foot">
+      <span class="scroll-cue"><i></i>Scroll</span>
+      <div class="ticker" aria-label="Results from the work">
+        <div class="ticker-run">
+          <span><b>96.3%</b> faithfulness, GroundedDocs</span>
+          <span><b>0.695 ft</b> court error, CourtVision</span>
+          <span><b>0.534</b> PR-AUC on fraud vs 0.104, FinSight</span>
+          <span><b>26/28</b> verdicts, BurgerVision</span>
+          <span><b>0.89</b> AUROC, AERIS</span>
+          <span><b>1.33 s</b> pace error, RaceDeck</span>
+        </div>
       </div>
-      <div class="ribbon-panel" aria-live="polite">
-        <b>96.3%</b><span>faithfulness</span><a class="link" href="project-groundeddocs-case-study.html"><em>GroundedDocs</em>&nbsp;→</a>
-      </div>
+      <span class="hero-coord">36.88° N · 10.32° E · <span data-clock>--:--</span> Tunis</span>
     </div>
-    <p class="hero-foot" data-in>La Marsa, Tunis · open to AI/ML, data and software roles, on site or remote</p>
   </section>
 
-  <!-- SELECTED WORK -->
-  <section class="sec" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="work-title" data-rise>Selected work</h2>
-        <p data-rise>Seven systems, each with a measured result and an honest note on what it cannot do yet.</p>
-      </div>
+  <!-- 02 MANIFESTO: the loss landscape -->
+  <section class="manifesto" aria-labelledby="mf-title" data-field="landscape" data-hud="Profile">
+    <div class="mf-stage">
+      <h2 id="mf-title" class="kicker">What I bring</h2>
+      <p class="mf-text" data-words>AI is my core: models, computer vision, LLMs and RAG. Around it I build the web platforms and mobile apps people use every day, for my own products and for paying clients. One engineer who takes an idea from the data to the screen.</p>
+      <dl class="mf-nums">
+        <div><dt>Projects built and documented</dt><dd><span data-count="15">15</span></dd></div>
+        <div><dt>Internships, 2023–2026</dt><dd><span data-count="6">6</span></dd></div>
+        <div><dt>Freelance clients, Tunisia and Europe</dt><dd><span data-count="3">3</span></dd></div>
+        <div><dt>Samsung AI capstone, 4th place</dt><dd><span data-count="95.5">95.5</span>%</dd></div>
+      </dl>
+    </div>
+  </section>
 
-      <div class="cases">
-        <article class="case" style="--i:0;--tint:#2fd3a0">
-          <div class="case-in">
-            <div class="case-text">
-              <h3 data-rise>FinSight AI</h3>
-              <p class="case-kind" data-rise>Fintech · Lead AI/ML engineer</p>
-              <p class="case-lede" data-rise>Six calibrated models for fraud, credit, cash flow and more. The backend calculates, ML predicts, the LLM explains and a human decides.</p>
-              <div class="case-metrics" data-rise><div><b>0.866</b><span>PR-AUC, fraud benchmark</span></div><div><b>0.81</b><span>AUC, credit with exact reason codes</span></div><div><b>27%</b><span>Better forecast than seasonal-naive</span></div></div>
-              <ul class="stack case-stack" data-rise aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/python.svg);mask-image:url(assets/logos/python.svg)" aria-hidden="true"></i>Python</li><li><i style="-webkit-mask-image:url(assets/logos/scikitlearn.svg);mask-image:url(assets/logos/scikitlearn.svg)" aria-hidden="true"></i>scikit-learn</li><li class="nl">XGBoost</li><li class="nl">LightGBM</li><li><i style="-webkit-mask-image:url(assets/logos/pandas.svg);mask-image:url(assets/logos/pandas.svg)" aria-hidden="true"></i>pandas</li><li class="nl">statsmodels</li><li><i style="-webkit-mask-image:url(assets/logos/fastapi.svg);mask-image:url(assets/logos/fastapi.svg)" aria-hidden="true"></i>FastAPI</li><li><i style="-webkit-mask-image:url(assets/logos/springboot.svg);mask-image:url(assets/logos/springboot.svg)" aria-hidden="true"></i>Spring Boot</li><li><i style="-webkit-mask-image:url(assets/logos/postgresql.svg);mask-image:url(assets/logos/postgresql.svg)" aria-hidden="true"></i>PostgreSQL</li></ul>
-              <div class="case-links" data-rise><a class="btn btn-solid btn-sm" href="project-finsight-case-study.html">Read the case study <span class="arr" aria-hidden="true">→</span></a></div>
-            </div>
-            <figure class="case-media" data-rise><div class="ui" data-ui role="img" aria-label="FinSight transaction review: calibrated fraud probability with its top contributors and a cash-flow forecast band">
-                <div class="ui-bar"><b>Transaction review</b><span>M1 fraud · shadow</span></div>
-                <div class="ui-grid">
-                  <div class="ui-card">
-                    <div class="ui-row"><span>Calibrated probability</span><span class="ui-tag" style="--c:#ff7a59">High band</span></div>
-                    <div class="ui-big">0.82</div>
-                    <div class="ui-meter"><i style="--v:82%"></i></div>
-                    <ul class="ui-list">
-                      <li><span>Amount vs 90-day median</span><span>×6.4</span></li>
-                      <li><span>New device fingerprint</span><span>+0.21</span></li>
-                      <li><span>Velocity, 10 min window</span><span>5 tx</span></li>
-                    </ul>
-                  </div>
-                  <div class="ui-card hide-sm">
-                    <div class="ui-row"><span>Credit decision</span><span class="ui-tag" style="--c:#f5c451">Refer</span></div>
-                    <div class="ui-big">PD 7.4%</div>
-                    <ul class="ui-list">
-                      <li><span>Debt-to-income</span><span>−38</span></li>
-                      <li><span>Months at employer</span><span>−21</span></li>
-                      <li><span>Utilisation trend</span><span>−12</span></li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="ui-card">
-                  <div class="ui-row"><span>Balance forecast · P10 / P50 / P90</span><span>6 months</span></div>
-                  <svg class="ui-chart" viewBox="0 0 600 120" aria-hidden="true">
-                    <path d="M0 62 C80 58 120 52 180 56 S300 70 360 64 S480 46 600 50 L600 92 C480 96 420 104 360 100 S240 88 180 86 S60 84 0 70 Z" fill="#2fd3a0" fill-opacity=".16"/>
-                    <path d="M0 66 C80 66 120 66 180 70 S300 84 360 82 S480 72 600 72" fill="none" stroke="#2fd3a0" stroke-width="2.5"/>
-                    <path d="M0 104 H600" stroke="#ff7a59" stroke-width="1.5" stroke-dasharray="4 6"/>
-                  </svg>
-                </div>
-                <p class="ui-foot">Interface sketch with sample data · every number cites modelVersion and featureSetVersion</p>
-              </div></figure>
+  <!-- 03 SELECTED WORK: a horizontal run of chapters -->
+  <section class="work" id="work" aria-labelledby="work-title" data-field="stars" data-hud="Work">
+    <div class="work-pin">
+      <div class="work-track">
+        <div class="work-intro">
+          <h2 id="work-title" class="display" data-split>Selected <em>work</em></h2>
+          <p>Six systems, each measured against a baseline and written up with what failed. Scroll to move through them.</p>
+          <span class="work-count"><b>06</b> case studies</span>
+        </div>
+
+        <article class="wp" data-cursor="Open">
+          <a class="wp-media" href="project-groundeddocs-case-study.html" tabindex="-1" aria-hidden="true"><img src="assets/gg/1786705348611.jpg" alt="" loading="lazy"/></a>
+          <div class="wp-text">
+            <p class="wp-no">01 — LLM systems · hybrid RAG</p>
+            <h3><a href="project-groundeddocs-case-study.html">GroundedDocs</a></h3>
+            <p class="wp-lede">Company-document search that has to prove every claim: dense and BM25 retrieval, reranking, and cited answers checked one by one.</p>
+            <dl class="wp-nums"><div><dt>Faithfulness</dt><dd>96.3%</dd></div><div><dt>Citation accuracy</dt><dd>88.2%</dd></div><div><dt>Recall@3</dt><dd>100%</dd></div></dl>
+            <p class="wp-acts"><a class="link" href="project-groundeddocs-case-study.html">Case study</a><a class="link" href="https://github.com/ChedyKorbi/GroundedDocs" target="_blank" rel="noopener">GitHub ↗</a></p>
           </div>
         </article>
-        <article class="case" style="--i:1;--tint:#53c2ff">
-          <div class="case-in">
-            <div class="case-text">
-              <h3 data-rise>AERIS</h3>
-              <p class="case-kind" data-rise>Clinical AI · research prototype</p>
-              <p class="case-lede" data-rise>One place for the evidence on a patient who can't breathe well: X-ray, lung sounds, notes and vitals, each with an AI second opinion. Every decision stays with the clinician.</p>
-              <div class="case-metrics" data-rise><div><b>0.89</b><span>AUROC, heart-disease risk, locked test</span></div><div><b>4</b><span>Sound classes per breath</span></div><div><b>0</b><span>AI outputs sent without clinician approval</span></div></div>
-              <ul class="stack case-stack" data-rise aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/python.svg);mask-image:url(assets/logos/python.svg)" aria-hidden="true"></i>Python</li><li><i style="-webkit-mask-image:url(assets/logos/nextdotjs.svg);mask-image:url(assets/logos/nextdotjs.svg)" aria-hidden="true"></i>Next.js</li><li><i style="-webkit-mask-image:url(assets/logos/springboot.svg);mask-image:url(assets/logos/springboot.svg)" aria-hidden="true"></i>Spring Boot</li></ul>
-              <div class="case-links" data-rise><a class="btn btn-solid btn-sm" href="project-aeris-case-study.html">Read the case study <span class="arr" aria-hidden="true">→</span></a></div>
-            </div>
-            <figure class="case-media" data-rise><img src="assets/aeris/hero.jpg" width="1600" height="778" loading="lazy" alt="AERIS landing screen: a clearer view of every breath, over a teal halo"/><figcaption>AERIS web app, clinician entry</figcaption></figure>
+
+        <article class="wp" data-cursor="Play">
+          <a class="wp-media" href="project-courtvision-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/courtvision/loop.mp4" poster="assets/courtvision/loop-poster.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="wp-text">
+            <p class="wp-no">02 — Computer vision · sports</p>
+            <h3><a href="project-courtvision-case-study.html">CourtVision</a></h3>
+            <p class="wp-lede">One NBA broadcast clip in; tracked players with team, number and name, positions in court feet, the ball and every shot out.</p>
+            <dl class="wp-nums"><div><dt>Median position error</dt><dd>0.695 ft</dd></div><div><dt>HOTA, SportsMOT</dt><dd>0.602</dd></div><div><dt>Right team, blind</dt><dd>398/420</dd></div></dl>
+            <p class="wp-acts"><a class="link" href="project-courtvision-case-study.html">Case study</a></p>
           </div>
         </article>
-        <article class="case" style="--i:2;--tint:#3ddc84">
-          <div class="case-in">
-            <div class="case-text">
-              <h3 data-rise>GroundedDocs</h3>
-              <p class="case-kind" data-rise>LLM systems · hybrid RAG</p>
-              <p class="case-lede" data-rise>Company-document search that has to prove every claim. Dense and BM25 retrieval, reranking, cited answers checked one by one, and an honest refusal when the answer isn't there.</p>
-              <div class="case-metrics" data-rise><div><b>96.3%</b><span>Faithfulness, 48-question golden set</span></div><div><b>88.2%</b><span>Citation accuracy</span></div><div><b>100%</b><span>Correct refusals on unanswerables</span></div></div>
-              <ul class="stack case-stack" data-rise aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/python.svg);mask-image:url(assets/logos/python.svg)" aria-hidden="true"></i>Python</li><li><i style="-webkit-mask-image:url(assets/logos/fastapi.svg);mask-image:url(assets/logos/fastapi.svg)" aria-hidden="true"></i>FastAPI</li><li class="nl">Qdrant</li><li><i style="-webkit-mask-image:url(assets/logos/langchain.svg);mask-image:url(assets/logos/langchain.svg)" aria-hidden="true"></i>LangChain</li><li><i style="-webkit-mask-image:url(assets/logos/pydantic.svg);mask-image:url(assets/logos/pydantic.svg)" aria-hidden="true"></i>Pydantic</li><li class="nl">Groq</li><li><i style="-webkit-mask-image:url(assets/logos/nextdotjs.svg);mask-image:url(assets/logos/nextdotjs.svg)" aria-hidden="true"></i>Next.js</li><li><i style="-webkit-mask-image:url(assets/logos/typescript.svg);mask-image:url(assets/logos/typescript.svg)" aria-hidden="true"></i>TypeScript</li><li><i style="-webkit-mask-image:url(assets/logos/tailwindcss.svg);mask-image:url(assets/logos/tailwindcss.svg)" aria-hidden="true"></i>Tailwind CSS</li></ul>
-              <div class="case-links" data-rise><a class="btn btn-solid btn-sm" href="project-groundeddocs-case-study.html">Read the case study <span class="arr" aria-hidden="true">→</span></a><a class="link" href="https://github.com/ChedyKorbi/GroundedDocs" target="_blank" rel="noopener">GitHub ↗</a></div>
-            </div>
-            <figure class="case-media" data-rise><img src="assets/gg/1786705348611.jpg" width="1280" height="747" loading="lazy" alt="GroundedDocs Ask console: a grounded answer with numbered citations beside its sources"/><figcaption>Ask console with verified citations</figcaption></figure>
+
+        <article class="wp" data-cursor="Play">
+          <a class="wp-media" href="project-burgervision-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/burger/loop.mp4" poster="assets/burger/loop-poster.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="wp-text">
+            <p class="wp-no">03 — Computer vision · real-time, offline</p>
+            <h3><a href="project-burgervision-case-study.html">BurgerVision</a></h3>
+            <p class="wp-lede">A fixed camera watches a burger station, confirms each layer over time and checks it against the order. When unsure, it flags.</p>
+            <dl class="wp-nums"><div><dt>mAP50, unseen footage</dt><dd>0.889</dd></div><div><dt>Right verdicts</dt><dd>26/28</dd></div><div><dt>False approvals</dt><dd>0</dd></div></dl>
+            <p class="wp-acts"><a class="link" href="project-burgervision-case-study.html">Case study</a></p>
           </div>
         </article>
-        <article class="case" style="--i:3;--tint:#ff8a3d">
-          <div class="case-in">
-            <div class="case-text">
-              <h3 data-rise>CourtVision</h3>
-              <p class="case-kind" data-rise>Computer vision · sports analytics</p>
-              <p class="case-lede" data-rise>One NBA broadcast clip in; tracked players with team, number and name, court positions in feet, the ball, the score and every shot out.</p>
-              <div class="case-metrics" data-rise><div><b>0.695 ft</b><span>Median court-position error</span></div><div><b>0.602</b><span>HOTA tracking, SportsMOT</span></div><div><b>398/420</b><span>Players on the right team, blind test</span></div></div>
-              <ul class="stack case-stack" data-rise aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/python.svg);mask-image:url(assets/logos/python.svg)" aria-hidden="true"></i>Python</li><li><i style="-webkit-mask-image:url(assets/logos/pytorch.svg);mask-image:url(assets/logos/pytorch.svg)" aria-hidden="true"></i>PyTorch</li><li class="nl">YOLO11</li><li class="nl">SAM 2</li><li><i style="-webkit-mask-image:url(assets/logos/nvidia.svg);mask-image:url(assets/logos/nvidia.svg)" aria-hidden="true"></i>TensorRT</li><li><i style="-webkit-mask-image:url(assets/logos/fastapi.svg);mask-image:url(assets/logos/fastapi.svg)" aria-hidden="true"></i>FastAPI</li><li><i style="-webkit-mask-image:url(assets/logos/nextdotjs.svg);mask-image:url(assets/logos/nextdotjs.svg)" aria-hidden="true"></i>Next.js</li></ul>
-              <div class="case-links" data-rise><a class="btn btn-solid btn-sm" href="project-courtvision-case-study.html">Read the case study <span class="arr" aria-hidden="true">→</span></a></div>
-            </div>
-            <figure class="case-media" data-rise><video src="assets/courtvision/loop.mp4" poster="assets/courtvision/loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CourtVision output: tracked players with identities above a court radar"></video><figcaption>SAS at DAL: tracked identities, speeds and the live court radar</figcaption></figure>
+
+        <article class="wp" data-cursor="Play">
+          <a class="wp-media" href="project-aeris-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/aeris/videos/aeris-ai-teaser-loop.mp4" poster="assets/aeris/videos/aeris-ai-teaser-loop-poster.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="wp-text">
+            <p class="wp-no">04 — Clinical AI · research prototype</p>
+            <h3><a href="project-aeris-case-study.html">AERIS</a></h3>
+            <p class="wp-lede">X-ray, lung sounds, notes and vitals in one record, each with an AI second opinion. Every decision stays with the clinician.</p>
+            <dl class="wp-nums"><div><dt>AUROC, heart risk</dt><dd>0.89</dd></div><div><dt>Sound classes</dt><dd>4</dd></div><div><dt>Unapproved outputs</dt><dd>0</dd></div></dl>
+            <p class="wp-acts"><a class="link" href="project-aeris-case-study.html">Case study</a></p>
           </div>
         </article>
-        <article class="case" style="--i:4;--tint:#ffb020">
-          <div class="case-in">
-            <div class="case-text">
-              <h3 data-rise>SENTINEL</h3>
-              <p class="case-kind" data-rise>IoT &amp; AI · industrial safety</p>
-              <p class="case-lede" data-rise>Two ESP32 devices make the safety calls at the edge; an LLM explains what they see and proposes actions. A human approves every action, and the device can still refuse it.</p>
-              <div class="case-metrics" data-rise><div><b>20 Hz</b><span>Safety rules on the device, no network</span></div><div><b>9</b><span>Prioritised rules with hysteresis</span></div><div><b>500 ms</b><span>Telemetry frame to the cloud</span></div></div>
-              <ul class="stack case-stack" data-rise aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/cplusplus.svg);mask-image:url(assets/logos/cplusplus.svg)" aria-hidden="true"></i>C++</li><li class="nl">FreeRTOS</li><li><i style="-webkit-mask-image:url(assets/logos/espressif.svg);mask-image:url(assets/logos/espressif.svg)" aria-hidden="true"></i>ESP32</li><li><i style="-webkit-mask-image:url(assets/logos/platformio.svg);mask-image:url(assets/logos/platformio.svg)" aria-hidden="true"></i>PlatformIO</li><li class="nl">Wokwi</li><li><i style="-webkit-mask-image:url(assets/logos/firebase.svg);mask-image:url(assets/logos/firebase.svg)" aria-hidden="true"></i>Firebase</li><li><i style="-webkit-mask-image:url(assets/logos/fastapi.svg);mask-image:url(assets/logos/fastapi.svg)" aria-hidden="true"></i>FastAPI</li><li><i style="-webkit-mask-image:url(assets/logos/sqlite.svg);mask-image:url(assets/logos/sqlite.svg)" aria-hidden="true"></i>SQLite</li><li class="nl">Groq</li></ul>
-              <div class="case-links" data-rise><a class="btn btn-solid btn-sm" href="project-sentinel-case-study.html">Read the case study <span class="arr" aria-hidden="true">→</span></a></div>
-            </div>
-            <figure class="case-media" data-rise><img src="assets/sentinel/console.jpg" width="1600" height="668" loading="lazy" alt="SENTINEL operations console: live temperature, combustible gas, motor current and system status from ESP32 node A-01, with gauges below"/><figcaption>Operations console, live from node A-01 at 20 Hz</figcaption></figure>
+
+        <article class="wp" data-cursor="Play">
+          <a class="wp-media" href="project-finsight-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/finsight/loop.mp4" poster="assets/finsight/loop-poster.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="wp-text">
+            <p class="wp-no">05 — Fintech · lead AI/ML engineer</p>
+            <h3><a href="project-finsight-case-study.html">FinSight AI</a></h3>
+            <p class="wp-lede">Gated, leakage-tested models for fraud, credit and cash flow on public financial data, and an LLM that never invents a number. The backend calculates, ML predicts, the LLM explains, a human decides.</p>
+            <dl class="wp-nums"><div><dt>PR-AUC, fraud</dt><dd>0.534</dd></div><div><dt>AUC, credit</dt><dd>0.700</dd></div><div><dt>Automated tests</dt><dd>519</dd></div></dl>
+            <p class="wp-acts"><a class="link" href="project-finsight-case-study.html">Case study</a></p>
           </div>
         </article>
-        <article class="case" style="--i:5;--tint:#ff3b30">
-          <div class="case-in">
-            <div class="case-text">
-              <h3 data-rise>RaceDeck F1</h3>
-              <p class="case-kind" data-rise>ML &amp; MLOps · Formula 1 2026</p>
-              <p class="case-lede" data-rise>A pre-race briefing for every 2026 round: pace prediction, Monte-Carlo race simulation, tyre strategy and a written reason for each call.</p>
-              <div class="case-metrics" data-rise><div><b>1.33 s</b><span>Race-pace error vs 11.31 s baseline</span></div><div><b>4,000</b><span>Simulated races per weekend</span></div><div><b>11</b><span>Rounds validated leave-one-out</span></div></div>
-              <ul class="stack case-stack" data-rise aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/python.svg);mask-image:url(assets/logos/python.svg)" aria-hidden="true"></i>Python</li><li class="nl">FastF1</li><li><i style="-webkit-mask-image:url(assets/logos/scikitlearn.svg);mask-image:url(assets/logos/scikitlearn.svg)" aria-hidden="true"></i>scikit-learn</li><li class="nl">statsmodels</li><li><i style="-webkit-mask-image:url(assets/logos/mlflow.svg);mask-image:url(assets/logos/mlflow.svg)" aria-hidden="true"></i>MLflow</li><li><i style="-webkit-mask-image:url(assets/logos/pydantic.svg);mask-image:url(assets/logos/pydantic.svg)" aria-hidden="true"></i>Pydantic</li><li><i style="-webkit-mask-image:url(assets/logos/fastapi.svg);mask-image:url(assets/logos/fastapi.svg)" aria-hidden="true"></i>FastAPI</li><li><i style="-webkit-mask-image:url(assets/logos/streamlit.svg);mask-image:url(assets/logos/streamlit.svg)" aria-hidden="true"></i>Streamlit</li><li><i style="-webkit-mask-image:url(assets/logos/docker.svg);mask-image:url(assets/logos/docker.svg)" aria-hidden="true"></i>Docker</li></ul>
-              <div class="case-links" data-rise><a class="btn btn-solid btn-sm" href="project-racedeck-case-study.html">Read the case study <span class="arr" aria-hidden="true">→</span></a><a class="link" href="https://github.com/ChedyKorbi/RACEDECK_F1_AI" target="_blank" rel="noopener">GitHub ↗</a></div>
-            </div>
-            <figure class="case-media" data-rise><img src="assets/Racedeck/racedeck_01_landing_hero.png" width="2493" height="1353" loading="lazy" alt="RaceDeck console landing screen"/><figcaption>Broadcast-style briefing console</figcaption></figure>
-          </div>
-        </article>
-        <article class="case" style="--i:6;--tint:#f5b545">
-          <div class="case-in">
-            <div class="case-text">
-              <h3 data-rise>BurgerVision</h3>
-              <p class="case-kind" data-rise>Computer vision · real-time, offline</p>
-              <p class="case-lede" data-rise>A fixed camera watches a burger station, confirms each layer over time and checks it against the order. When unsure, it flags instead of approving.</p>
-              <div class="case-metrics" data-rise><div><b>0.889</b><span>mAP50 on unseen station footage</span></div><div><b>26/28</b><span>Right verdicts, held-out client videos</span></div><div><b>0</b><span>False “conforme” verdicts</span></div></div>
-              <ul class="stack case-stack" data-rise aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/python.svg);mask-image:url(assets/logos/python.svg)" aria-hidden="true"></i>Python</li><li class="nl">RF-DETR</li><li class="nl">YOLOv8</li><li><i style="-webkit-mask-image:url(assets/logos/onnx.svg);mask-image:url(assets/logos/onnx.svg)" aria-hidden="true"></i>ONNX</li><li><i style="-webkit-mask-image:url(assets/logos/opencv.svg);mask-image:url(assets/logos/opencv.svg)" aria-hidden="true"></i>OpenCV</li><li><i style="-webkit-mask-image:url(assets/logos/fastapi.svg);mask-image:url(assets/logos/fastapi.svg)" aria-hidden="true"></i>FastAPI</li><li><i style="-webkit-mask-image:url(assets/logos/githubactions.svg);mask-image:url(assets/logos/githubactions.svg)" aria-hidden="true"></i>GitHub Actions</li></ul>
-              <div class="case-links" data-rise><a class="btn btn-solid btn-sm" href="project-burgervision-case-study.html">Read the case study <span class="arr" aria-hidden="true">→</span></a></div>
-            </div>
-            <figure class="case-media" data-rise><video src="assets/burger/loop.mp4" poster="assets/burger/loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="BurgerVision station: each ingredient boxed with its confidence while the layer checklist fills and the verdict turns conforme"></video><figcaption>Live check, layer by layer, to a conforme verdict</figcaption></figure>
+
+        <article class="wp" data-cursor="Open">
+          <a class="wp-media" href="project-racedeck-case-study.html" tabindex="-1" aria-hidden="true"><img src="assets/Racedeck/racedeck_02_dashboard_showcase.png" alt="" loading="lazy"/></a>
+          <div class="wp-text">
+            <p class="wp-no">06 — ML &amp; MLOps · Formula 1 2026</p>
+            <h3><a href="project-racedeck-case-study.html">RaceDeck F1</a></h3>
+            <p class="wp-lede">A pre-race briefing for every round: pace prediction, 4,000 simulated races, tyre strategy and a written reason for each call.</p>
+            <dl class="wp-nums"><div><dt>Pace error</dt><dd>1.33 s</dd></div><div><dt>Baseline</dt><dd>11.31 s</dd></div><div><dt>Rounds validated</dt><dd>11</dd></div></dl>
+            <p class="wp-acts"><a class="link" href="project-racedeck-case-study.html">Case study</a><a class="link" href="https://github.com/ChedyKorbi/RACEDECK_F1_AI" target="_blank" rel="noopener">GitHub ↗</a></p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- MORE BUILDS -->
-  <section class="sec" id="more" aria-labelledby="more-title" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="more-title" data-rise>More builds</h2>
-        <p data-rise>Capstones, products and freelance platforms shipped for real users.</p>
-      </div>
-      <ul class="index">
-        <li data-rise><a href="project-intelligent-report-generator-case-study.html" data-img="assets/cover.png"><span class="t">Intelligent Report Generator</span><span class="d">Samsung Innovation Campus capstone, 95.5% and 4th place. EfficientNetB3 with BERT and BiLSTM.</span><span class="y">Multimodal AI<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li data-rise><a href="project-customer-segmentation-case-study.html" data-img="assets/cs6.png"><span class="t">Customer Segmentation Lab</span><span class="d">Retail logs to RFM clusters, explainable FastAPI predictions and a marketer interface.</span><span class="y">ML &amp; MLOps<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li data-rise><a href="project-gethired-case-study.html" data-img="assets/get_hired.png"><span class="t">GetHired AI</span><span class="d">Recruitment platform with 18 AI modules: CV scoring, ranking and interview plans, in English and French.</span><span class="y">Full-stack AI<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li data-rise><a href="project-pawtracker-case-study.html" data-img="assets/pawtrackercover.png"><span class="t">PawTracker</span><span class="d">ESP32 wearables, real-time MQTT and breed-aware health models, with an Android app and a vet platform.</span><span class="y">IoT &amp; AI<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li data-rise><a href="project-nutritionist-app-case-study.html" data-img="assets/scio_cover.png"><span class="t">SCIO</span><span class="d">Barcode scanning with an explainable Random Forest product score, for iOS and Android.</span><span class="y">Mobile &amp; ML<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li data-rise><a href="project-atasmiya-case-study.html" data-img="assets/atasmiyacover.png"><span class="t">ATASMIYA</span><span class="d">Halal traceability across France and Europe: QR checks, GPS anti-fraud and AES-256.</span><span class="y">Mobile &amp; web<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li data-rise><a href="project-cim-salabym-case-study.html" data-img="assets/maison_knuz_banner.png"><span class="t">CIM SALABYM</span><span class="d">Storefront and back-office for a ceramics brand, with Stripe payments, CMS and CRM.</span><span class="y">E-commerce<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-      </ul>
+  <!-- 04 SKILLS: six disciplines, one builder -->
+  <section class="stackx" id="stack" aria-labelledby="stack-title" data-field="layers" data-hud="Skills">
+    <div class="sx-head">
+      <h2 id="stack-title" class="display" data-split>Six disciplines, <em>one builder</em></h2>
+      <p>Most of my work sits where AI meets product. These are the things I do well, each with the projects that show it.</p>
     </div>
-    <div class="peek" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/></div>
+    <div class="sx-grid">
+      <div class="sx-pin" aria-hidden="true">
+        <div class="sx-iso">
+          <div class="plate" data-l="0"><span>ML &amp; data</span></div>
+          <div class="plate" data-l="1"><span>Vision</span></div>
+          <div class="plate" data-l="2"><span>LLMs &amp; agents</span></div>
+          <div class="plate" data-l="3"><span>Web</span></div>
+          <div class="plate" data-l="4"><span>Mobile</span></div>
+          <div class="plate" data-l="5"><span>Devices &amp; delivery</span></div>
+        </div>
+      </div>
+      <ol class="sx-list">
+        <li class="cap" data-l="0">
+          <p class="cap-no">01 / 06</p>
+          <h3>Machine learning and data</h3>
+          <p>Classification, forecasting and risk models on real data: clean features, honest baselines, calibrated scores and explanations a person can read. SQL and NoSQL underneath.</p>
+          <p class="cap-tools">Python · pandas · scikit-learn · XGBoost · LightGBM · SHAP · PostgreSQL · MySQL · Firebase</p>
+          <p class="cap-proof">Seen in <a class="link" href="project-finsight-case-study.html">FinSight AI</a>, <a class="link" href="project-racedeck-case-study.html">RaceDeck F1</a>, <a class="link" href="project-customer-segmentation-case-study.html">Customer Segmentation</a></p>
+        </li>
+        <li class="cap" data-l="1">
+          <p class="cap-no">02 / 06</p>
+          <h3>Deep learning and computer vision</h3>
+          <p>Detection, tracking and image models that keep up with live video, from an NBA broadcast to a kitchen counter to a chest X-ray.</p>
+          <p class="cap-tools">PyTorch · TensorFlow · YOLO11 · RF-DETR · OpenCV · ONNX · TensorRT</p>
+          <p class="cap-proof">Seen in <a class="link" href="project-courtvision-case-study.html">CourtVision</a>, <a class="link" href="project-burgervision-case-study.html">BurgerVision</a>, <a class="link" href="project-aeris-case-study.html">AERIS</a>, <a class="link" href="internship-spiraw-case-study.html">SPIRAW</a></p>
+        </li>
+        <li class="cap" data-l="2">
+          <p class="cap-no">03 / 06</p>
+          <h3>LLMs, RAG and agents</h3>
+          <p>Assistants that answer from your documents and cite them, copilots that explain figures without inventing any, and agents that propose actions for a person to approve.</p>
+          <p class="cap-tools">LangChain · LangGraph · Qdrant · FAISS · BM25 · rerankers · Groq · Ollama</p>
+          <p class="cap-proof">Seen in <a class="link" href="project-groundeddocs-case-study.html">GroundedDocs</a>, <a class="link" href="project-finsight-case-study.html">FinSight AI</a>, <a class="link" href="project-sentinel-case-study.html">SENTINEL</a>, <a class="link" href="project-gethired-case-study.html">GetHired AI</a></p>
+        </li>
+        <li class="cap" data-l="3">
+          <p class="cap-no">04 / 06</p>
+          <h3>Web platforms</h3>
+          <p>Complete products, front to back: portals, dashboards, back-offices, sign-in and payments, with interfaces designed as carefully as the logic behind them.</p>
+          <p class="cap-tools">Next.js · React · TypeScript · Spring Boot · FastAPI · Stripe · Tailwind</p>
+          <p class="cap-proof">Seen in <a class="link" href="project-aeris-case-study.html">AERIS</a>, <a class="link" href="project-gethired-case-study.html">GetHired AI</a>, <a class="link" href="project-cim-salabym-case-study.html">CIM SALABYM</a></p>
+        </li>
+        <li class="cap" data-l="4">
+          <p class="cap-no">05 / 06</p>
+          <h3>Mobile apps</h3>
+          <p>Apps for iOS and Android delivered to clients: barcode scanning, supply-chain traceability, pet health tracking.</p>
+          <p class="cap-tools">Flutter · Dart · Android · Firebase · REST and MQTT clients</p>
+          <p class="cap-proof">Seen in <a class="link" href="project-atasmiya-case-study.html">ATASMIYA</a>, <a class="link" href="project-nutritionist-app-case-study.html">SCIO</a>, <a class="link" href="project-pawtracker-case-study.html">PawTracker</a></p>
+        </li>
+        <li class="cap" data-l="5">
+          <p class="cap-no">06 / 06</p>
+          <h3>Devices and delivery</h3>
+          <p>ESP32 hardware talking over MQTT, models exported to run on the edge, and every project packaged, tested and versioned so it runs the same anywhere.</p>
+          <p class="cap-tools">ESP32 · MQTT · C++ · Docker · GitHub Actions · MLflow · pytest</p>
+          <p class="cap-proof">Seen in <a class="link" href="project-sentinel-case-study.html">SENTINEL</a>, <a class="link" href="project-pawtracker-case-study.html">PawTracker</a>, <a class="link" href="project-racedeck-case-study.html">RaceDeck F1</a></p>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="sec about" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <figure class="portrait" data-rise>
+  <!-- 05 GALLERY: a ring of real output. Add a <figure class="gi"> to add a frame. -->
+  <section class="gallery" id="gallery" aria-labelledby="gal-title" data-field="stars" data-hud="Gallery">
+    <div class="gal-pin">
+      <div class="gal-head">
+        <h2 id="gal-title" class="display" data-split>Straight out of <em>the systems</em></h2>
+        <p>Model output and product screens, not mock-ups. Drag the ring or keep scrolling; open any frame.</p>
+      </div>
+      <div class="ring-wrap">
+        <div class="ring" role="list">
+          <figure class="gi" role="listitem" data-src="assets/aeris/screenshots/03-ai-chest-xray/gradcam-pneumonia.jpg"><figcaption><b>AERIS</b> Grad-CAM over a chest X-ray, pneumonia read</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/finsight/screens/banker-04-critical-risk-evidence.jpg"><figcaption><b>FinSight AI</b> Critical risk, with the evidence behind it</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/burger-detection/screenshots/detector_05_hidden_layer_flagged.jpg"><figcaption><b>BurgerVision</b> A hidden layer, flagged instead of guessed</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/courtvision/gallery-1.jpg"><figcaption><b>CourtVision</b> The court fitted in four arenas</figcaption></figure>
+          <figure class="gi" role="listitem" data-video="assets/finsight/loop.mp4" data-src="assets/finsight/loop-poster.jpg"><figcaption><b>FinSight AI</b> LLM diagnostic over verified figures</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/Racedeck/racedeck_04_circuit_melbourne.png"><figcaption><b>RaceDeck F1</b> Melbourne, predicted before the lights went out</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/aeris/screenshots/01-ai-lung-sounds/lung-sounds-encounter.jpg"><figcaption><b>AERIS</b> Per-breath crackle and wheeze probabilities</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/gg/1786705352210.jpg"><figcaption><b>GroundedDocs</b> Retrieval and evaluation console</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/finsight/ml/m1-fraud-ulb-calibration.png"><figcaption><b>FinSight AI</b> Fraud model calibration on held-out data</figcaption></figure>
+          <figure class="gi" role="listitem" data-video="assets/sentinel/loop.mp4" data-src="assets/sentinel/loop-poster.jpg"><figcaption><b>SENTINEL</b> Two ESP32 nodes making safety calls at 20 Hz</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/burger-detection/screenshots/app_03_verdict_conforming.jpg"><figcaption><b>BurgerVision</b> Conforming verdict, layer by layer</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/Racedeck/racedeck_06_strategy_matrix.png"><figcaption><b>RaceDeck F1</b> Tyre strategy matrix from 4,000 simulations</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/aeris/screenshots/02-ai-cardiac-risk/cardiac-risk-panel.jpg"><figcaption><b>AERIS</b> Cardiac risk with its abstention rules</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/courtvision/detection-grid.jpg"><figcaption><b>CourtVision</b> Detection across broadcast angles</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/finsight/screens/business-04-cashflow-forecast.jpg"><figcaption><b>FinSight AI</b> Cash-flow forecast with intervals</figcaption></figure>
+          <figure class="gi" role="listitem" data-src="assets/sentinel/console.jpg"><figcaption><b>SENTINEL</b> Operator console and LLM copilot</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 SEARCH: the live thing, a 3D map of every project -->
+  <section class="search" id="search" aria-labelledby="search-title" data-field="off" data-hud="Search">
+    <div class="search-map" aria-label="3D map of my projects, positioned by their tags">
+      <canvas id="map" aria-hidden="true"></canvas>
+      <div class="map-labels" aria-hidden="true"></div>
+    </div>
+    <div class="search-panel">
+      <h2 id="search-title" class="display" data-split>Ask the <em>portfolio</em></h2>
+      <p>Every project is a vector of its real methods. Type a skill and the map ranks them the way GroundedDocs ranks documents: cosine similarity over TF-IDF.</p>
+      <form class="ask" role="search" aria-label="Search my work">
+        <label class="sr" for="ask-q">Search my work</label>
+        <div class="ask-row"><input id="ask-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="tracking, RAG, fraud, ESP32…"/></div>
+        <div class="ask-chips" aria-label="Try one">
+          <button type="button" data-q="computer vision">Computer vision</button>
+          <button type="button" data-q="RAG">RAG</button>
+          <button type="button" data-q="fraud">Fraud</button>
+          <button type="button" data-q="ESP32">ESP32</button>
+          <button type="button" data-q="health">Health</button>
+        </div>
+        <ol class="ask-out" aria-live="polite"></ol>
+      </form>
+      <p class="search-hint">Drag the map to turn it. Click a node to open its case study.</p>
+    </div>
+  </section>
+
+  <!-- 06 MORE BUILDS: hover previews -->
+  <section class="more" id="more" aria-labelledby="more-title" data-field="stars" data-hud="Builds">
+    <div class="more-head">
+      <h2 id="more-title" class="display" data-split>More <em>builds</em></h2>
+      <p>Client work, smaller systems and the capstone that started it: web, mobile, IoT and AI.</p>
+    </div>
+    <ul class="more-list">
+      <li data-img="assets/cover.png"><a href="project-intelligent-report-generator-case-study.html"><span class="ml-n">Intelligent Report Generator</span><span class="ml-k">Multimodal AI</span><span class="ml-d">EfficientNetB3 reads the image, BERT and a BiLSTM write the report. Capstone 95.5%, 4th place.</span></a></li>
+      <li data-img="assets/cs6.png"><a href="project-customer-segmentation-case-study.html"><span class="ml-n">Customer Segmentation Lab</span><span class="ml-k">ML &amp; analytics</span><span class="ml-d">Retail logs to RFM clusters, explainable FastAPI predictions and an interface for marketers.</span></a></li>
+      <li data-img="assets/get_hired.png"><a href="project-gethired-case-study.html"><span class="ml-n">GetHired AI</span><span class="ml-k">Full-stack AI</span><span class="ml-d">Recruitment platform with 18 AI modules: CV scoring, ranking and interview plans, in two languages.</span></a></li>
+      <li data-img="assets/pawtrackercover.png"><a href="project-pawtracker-case-study.html"><span class="ml-n">PawTracker</span><span class="ml-k">IoT &amp; AI</span><span class="ml-d">ESP32 wearables, real-time MQTT and breed-aware health models, with an Android app and a vet platform.</span></a></li>
+      <li data-img="assets/sentinel/cover.jpg"><a href="project-sentinel-case-study.html"><span class="ml-n">SENTINEL</span><span class="ml-k">Edge AI · safety</span><span class="ml-d">Safety rules on the ESP32 at 20 Hz; an LLM explains and proposes, a human approves, the device can still refuse.</span></a></li>
+      <li data-img="assets/scio_cover.png"><a href="project-nutritionist-app-case-study.html"><span class="ml-n">SCIO</span><span class="ml-k">Freelance · mobile &amp; ML</span><span class="ml-d">Barcode scanning with an explainable Random Forest product score, for iOS and Android.</span></a></li>
+      <li data-img="assets/atasmiyacover.png"><a href="project-atasmiya-case-study.html"><span class="ml-n">ATASMIYA</span><span class="ml-k">Freelance · mobile &amp; web</span><span class="ml-d">Halal traceability across France and Europe: QR checks, GPS anti-fraud and AES-256.</span></a></li>
+      <li data-img="assets/maison_knuz_banner.png"><a href="project-cim-salabym-case-study.html"><span class="ml-n">CIM SALABYM</span><span class="ml-k">Freelance · e-commerce</span><span class="ml-d">Storefront and back-office for a ceramics brand, with Stripe payments, CMS and CRM.</span></a></li>
+    </ul>
+    <div class="hover-img" aria-hidden="true"><img alt=""/></div>
+  </section>
+
+  <!-- 07 EXPERIENCE: the network of layers -->
+  <section class="xp" id="experience" aria-labelledby="xp-title" data-field="cloud" data-hud="Experience">
+    <div class="xp-head">
+      <h2 id="xp-title" class="display" data-split>Where I <em>trained</em></h2>
+      <p>Six internships, freelance products for real clients and an engineering degree in Big Data and AI.</p>
+    </div>
+    <div class="xp-groups">
+      <div class="xp-group">
+        <h3>Internships</h3>
+        <ol>
+          <li><a href="internship-spiraw-case-study.html"><span class="xr">AI &amp; mobile engineering intern</span><span class="xo">SPIRAW by Food4Future</span><span class="xd">Jul – Aug 2026</span></a></li>
+          <li><a href="internship-pawtracker-case-study.html"><span class="xr">Final-year intern, IoT &amp; AI/ML</span><span class="xo">Symatique Software</span><span class="xd">Jan – Jun 2025</span></a></li>
+          <li><div><span class="xr">AI &amp; mobile developer intern</span><span class="xo">Sagemcom S&amp;T, R&amp;D</span><span class="xd">Jul – Aug 2024</span></div></li>
+          <li><div><span class="xr">Android developer intern</span><span class="xo">Symatique</span><span class="xd">Jan – Mar 2024</span></div></li>
+          <li><div><span class="xr">Infrastructure &amp; automation intern</span><span class="xo">Xpertos IT</span><span class="xd">Aug – Sep 2023</span></div></li>
+          <li><div><span class="xr">IT operations intern</span><span class="xo">Sagemcom BNR</span><span class="xd">Jan – Feb 2023</span></div></li>
+        </ol>
+      </div>
+      <div class="xp-group">
+        <h3>Freelance</h3>
+        <ol>
+          <li><a href="project-atasmiya-case-study.html"><span class="xr">ATASMIYA, halal traceability</span><span class="xo">Suppliers and restaurants, France &amp; Europe</span><span class="xd">2025 – now</span></a></li>
+          <li><a href="project-nutritionist-app-case-study.html"><span class="xr">SCIO, nutrition scoring</span><span class="xo">Health-tech start-up</span><span class="xd">2025</span></a></li>
+          <li><a href="project-cim-salabym-case-study.html"><span class="xr">CIM SALABYM, e-commerce</span><span class="xo">Ceramics brand</span><span class="xd">2025</span></a></li>
+        </ol>
+      </div>
+      <div class="xp-group">
+        <h3>Education</h3>
+        <ol>
+          <li><div><span class="xr">Engineering degree, Big Data &amp; AI</span><span class="xo">Polytech International, Tunis</span><span class="xd">2025 – now</span></div></li>
+          <li><div><span class="xr">Licence, embedded systems &amp; mobile</span><span class="xo">ISET Charguia, 16.78/20</span><span class="xd">2022 – 2025</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-title" data-field="cloud" data-hud="About">
+    <div class="about-grid">
+      <figure class="about-portrait" data-tilt>
         <img src="assets/chedy-portrait.jpg" width="432" height="432" loading="lazy" alt="Portrait of Chedy Korbi"/>
-        <figcaption><span>Chedy Korbi</span><span class="muted">La Marsa, Tunis</span></figcaption>
+        <figcaption>Chedy Korbi · La Marsa, Tunis</figcaption>
       </figure>
-      <div>
-        <h2 id="about-title" data-rise>Engineer by training, builder by instinct</h2>
-        <p class="statement">I'm studying for an engineering degree in <mark>Big Data &amp; AI at Polytech International</mark>, after a licence in embedded systems and mobile development. Internships at <mark>SPIRAW, Symatique and Sagemcom</mark> and freelance work for real clients taught me to own a system end to end. I split data before fitting, <mark>calibrate before trusting a score</mark>, and keep a fallback for every model. When a result misses the bar I set in advance, it stays in shadow and the write-up says so. I speak <mark>Arabic, French and English</mark>.</p>
-        <div class="about-facts">
-          <div data-rise><b data-count="95.5" data-suffix="%">95.5%</b><span>Samsung AI capstone, 4th place</span></div>
-          <div data-rise><b data-count="6">6</b><span>internships, R&amp;D to production</span></div>
-          <div data-rise><b data-count="3">3</b><span>freelance platforms delivered</span></div>
-          <div data-rise><b data-count="16.78">16.78</b><span>out of 20, licence final grade</span></div>
+      <div class="about-text">
+        <h2 id="about-title" class="display" data-split>About <em>me</em></h2>
+        <p class="about-lead">Engineering student in Big Data and AI at Polytech International, after a licence in embedded systems. I came to machine learning from hardware, so I care about what runs, not only what scores.</p>
+        <p>I split data before fitting, calibrate before trusting a score and keep a fallback for every model. A result that misses its bar stays in shadow, and the write-up says so. I speak Arabic, French and English.</p>
+        <div class="certs">
+          <a class="cert" data-tilt href="#" data-open="assets/sic_certif.png" data-cap="Samsung Innovation Campus, AI course: capstone 95.5%, 4th place"><img src="assets/sic_certif.png" alt="" loading="lazy"/><span><b>Samsung Innovation Campus</b>AI capstone 95.5%, 4th place</span></a>
+          <a class="cert" data-tilt href="https://www.udacity.com/certificate/e/4e82d18c-33fa-11f1-a5b9-d3f767d93ed1" target="_blank" rel="noopener"><img src="assets/udacityaws.png" alt="" loading="lazy"/><span><b>AWS AI Practitioner ↗</b>Udacity · AWS Scholars, 2026</span></a>
+          <a class="cert cert-plain" data-tilt href="https://www.credly.com/badges/1c300e08-f07b-4241-9514-ff8c1323ae46" target="_blank" rel="noopener"><span><b>IT Specialist ↗</b>Certiport, verified badge</span><span><b>Machine Learning Specialization</b>Stanford · DeepLearning.AI, in progress</span></a>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- PRINCIPLES -->
-  <section class="sec principles" aria-labelledby="principles-title">
-    <div class="wrap">
-      <h2 id="principles-title" data-rise>How I build</h2>
-      <ul class="poster">
-        <li><b>Split before fitting.</b><span>By time, round or customer, never random rows</span></li>
-        <li><b>Calibrate scores.</b><span>Brier and ECE reported for every probability</span></li>
-        <li><b>Shadow first.</b><span>A model earns the queue, it doesn't inherit it</span></li>
-        <li><b>Always a fallback.</b><span>Rules, seasonal-naive, deterministic policy</span></li>
-        <li><b>Cite the evidence.</b><span>Every LLM number must match a tool payload</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="sec" id="experience" aria-labelledby="xp-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="xp-title" data-rise>Experience</h2>
-        <p data-rise>From R&amp;D internships to freelance delivery: practical systems under real constraints.</p>
-      </div>
-      <ul class="xp">
-        <li data-rise><details open>
-          <summary><span class="logo"><img src="assets/spiraw_logo.webp" alt="" width="40" height="40"/></span><span class="role">Engineering intern, AI and mobile</span><span class="org">SPIRAW by Food4Future</span><span class="when">Jul – Aug 2026</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body">
-            <ul>
-              <li>Vision-based optical sensor: estimated C-phycocyanin from 23,040 biomass images with a MobileNetV2 CNN, test R² 0.96 and leave-one-batch-out R² 0.87, beating a 9-model CatBoost baseline, with SHAP and Grad-CAM explanations.</li>
-              <li>EERA assistant: split into tech and recipe domains with hybrid intent routing (about 75% to about 100% on the test set), anti-hallucination guardrails and conversation logging.</li>
-              <li>Flutter app: machine screens on real backend data, machine traffic moved off direct MQTT behind authenticated APIs, Stripe e-shop and account lifecycle.</li>
-            </ul>
-            <p>Python · PyTorch · scikit-learn · CatBoost · Flutter · Spring Boot · Django REST · MQTT · Stripe</p>
-            <div class="acts"><a class="link" href="internship-spiraw-case-study.html">Internship case study →</a><a class="link" href="https://spiraw.com" target="_blank" rel="noopener">spiraw.com ↗</a></div>
-          </div>
-        </details></li>
-        <li data-rise><details>
-          <summary><span class="logo"><img src="assets/logo_symatique.png" alt="" width="40" height="40"/></span><span class="role">Final-year intern, IoT and full stack</span><span class="org">Symatique Software</span><span class="when">Jan – Jun 2025</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body">
-            <ul>
-              <li>PawTracker: ESP32 wearables collecting activity and vitals, analysed by regression and classification models calibrated to each animal's breed and age.</li>
-              <li>Real-time MQTT pipelines to a cloud backend, 50+ concurrent users at sub-second latency; Android app with live GPS and alerts; VetLink, an Angular platform for vets.</li>
-            </ul>
-            <p>ESP32 · C/C++ · MQTT · Android · Spring Boot · Angular · MySQL · Firebase · scikit-learn</p>
-            <div class="acts"><a class="link" href="internship-pawtracker-case-study.html">Internship case study →</a></div>
-          </div>
-        </details></li>
-        <li data-rise><details>
-          <summary><span class="logo"><img src="assets/LOGO_SAGEMCOM.png" alt="" width="40" height="40"/></span><span class="role">Summer intern, Android developer</span><span class="org">Sagemcom S&amp;T R&amp;D</span><span class="when">Jul – Aug 2024</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body">
-            <ul><li>Confidential R&amp;D project: an inventory app with product CRUD, advanced filtering and local persistence. Architecture and metrics can't be shared publicly.</li></ul>
-            <p>Android · Java · Room · SQLite</p>
-          </div>
-        </details></li>
-        <li data-rise><details>
-          <summary><span class="logo"><img src="assets/logo_symatique.png" alt="" width="40" height="40"/></span><span class="role">Intern, Android developer</span><span class="org">Symatique</span><span class="when">Jan – Mar 2024</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body">
-            <ul><li>Symatique product-catalogue app in Kotlin, with ORMLite persistence and offline support for a smoother customer journey.</li></ul>
-            <p>Android · Kotlin · ORMLite</p>
-          </div>
-        </details></li>
-        <li data-rise><details>
-          <summary><span class="logo"><img src="assets/xpertos_group_logo.jpg" alt="" width="40" height="40"/></span><span class="role">Intern, infrastructure and automation</span><span class="org">Xpertos IT</span><span class="when">Aug – Sep 2023</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body">
-            <ul><li>Managed infrastructure and virtual machines, and automated an HR leave-request workflow with Power Apps and Power Automate, cutting manual processing.</li></ul>
-            <p>Power Apps · Power Automate · virtual machines</p>
-          </div>
-        </details></li>
-        <li data-rise><details>
-          <summary><span class="logo"><img src="assets/LOGO_SAGEMCOM.png" alt="" width="40" height="40"/></span><span class="role">Intern, IT operations</span><span class="org">Sagemcom BNR</span><span class="when">Jan – Feb 2023</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body">
-            <ul><li>Observed IT manufacturing operations; first projects in Flutter and Angular, SQL and Power BI analysis.</li></ul>
-            <p>Flutter · Angular · SQL · Power BI</p>
-          </div>
-        </details></li>
-      </ul>
-      <p class="xp-group" data-rise>Freelance, 2025 to now</p>
-      <ul class="xp">
-        <li data-rise><details>
-          <summary><span class="logo txt">AT</span><span class="role">ATASMIYA, halal traceability</span><span class="org">Suppliers, restaurants and consumers</span><span class="when">France &amp; Europe</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body"><ul><li>Admin back-office for batches, certificates and logistics; Flutter app for monthly batch scans and consumer QR checks; offline-first with GPS anti-fraud and AES-256.</li></ul><p>Flutter · Next.js · Spring Boot · MySQL · JWT · Firebase</p><div class="acts"><a class="link" href="project-atasmiya-case-study.html">Case study →</a></div></div>
-        </details></li>
-        <li data-rise><details>
-          <summary><span class="logo txt">SC</span><span class="role">SCIO, nutrition evaluation</span><span class="org">Health-tech start-up</span><span class="when">iOS &amp; Android</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body"><ul><li>Barcode scanning and an ML scoring engine with explainable colour-coded risk indicators, validated by certified nutritionists.</li></ul><p>Flutter · Spring Boot · MySQL · scikit-learn</p><div class="acts"><a class="link" href="project-nutritionist-app-case-study.html">Case study →</a></div></div>
-        </details></li>
-        <li data-rise><details>
-          <summary><span class="logo txt">CS</span><span class="role">CIM SALABYM, e-commerce</span><span class="org">Ceramic decoration brand</span><span class="when">Storefront + admin</span><span class="pm" aria-hidden="true">+</span></summary>
-          <div class="body"><ul><li>Custom Next.js storefront with Stripe and OAuth, plus a back-office for inventory, orders, CMS, CRM and site settings, delivered end to end.</li></ul><p>Next.js · Spring Boot · Stripe · OAuth · MySQL</p><div class="acts"><a class="link" href="project-cim-salabym-case-study.html">Case study →</a></div></div>
-        </details></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- TOOLKIT -->
-  <section class="sec toolkit" aria-labelledby="tk-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="tk-title" data-rise>Toolkit</h2>
-        <p data-rise>Chosen for fit, speed and maintainability, from notebook to production.</p>
-      </div>
-    </div>
-    <div class="mq" aria-label="Machine learning and data tools">
-      <div class="mq-track"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>YOLO11</span><span>RF-DETR</span><span>Transformers</span><span>RAG</span><span>Qdrant</span><span>LangChain</span><span>OpenCV</span><span>pandas</span><span>NumPy</span><span>MLflow</span></div>
-      <div class="mq-track" aria-hidden="true"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>YOLO11</span><span>RF-DETR</span><span>Transformers</span><span>RAG</span><span>Qdrant</span><span>LangChain</span><span>OpenCV</span><span>pandas</span><span>NumPy</span><span>MLflow</span></div>
-    </div>
-    <div class="mq rev" aria-label="Software and platform tools">
-      <div class="mq-track"><span>FastAPI</span><span>Spring Boot</span><span>Next.js</span><span>React</span><span>Flutter</span><span>Android</span><span>Angular</span><span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>ONNX Runtime</span><span>TensorRT</span><span>ESP32</span><span>MQTT</span><span>GitHub Actions</span></div>
-      <div class="mq-track" aria-hidden="true"><span>FastAPI</span><span>Spring Boot</span><span>Next.js</span><span>React</span><span>Flutter</span><span>Android</span><span>Angular</span><span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>ONNX Runtime</span><span>TensorRT</span><span>ESP32</span><span>MQTT</span><span>GitHub Actions</span></div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section class="sec" id="education" aria-labelledby="edu-title" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="edu-title" data-rise>Education and certificates</h2>
-        <p data-rise>Embedded foundations, software craft, then advanced AI.</p>
-      </div>
-      <div class="edu">
-        <div data-rise>
-          <h3>Degrees</h3>
-          <ul class="rows">
-            <li><div class="l"><img src="assets/pi.jpg" alt="" width="40" height="40" loading="lazy"/><div><b>Engineering degree, Big Data &amp; AI</b><span>Polytech International, Tunis · specialisation from January 2027</span></div></div><div class="v">Sep 2025 – now</div></li>
-            <li><div class="l"><img src="assets/iset.jpg" alt="" width="40" height="40" loading="lazy"/><div><b>Licence, Embedded Systems &amp; Mobile Development</b><span>ISET Charguia, Tunis · IoT, embedded C/C++, Android, networks</span></div></div><div class="v"><strong>16.78/20</strong>2022 – 2025</div></li>
-          </ul>
-        </div>
-        <div data-rise>
-          <h3>Certificates</h3>
-          <ul class="rows">
-            <li><div class="l"><div><b><a class="link" href="https://www.udacity.com/certificate/e/4e82d18c-33fa-11f1-a5b9-d3f767d93ed1" target="_blank" rel="noopener">AWS AI Practitioner Challenge ↗</a></b><span>Udacity · AWS Scholars</span></div></div><div class="v">May 2026</div></li>
-            <li><div class="l"><div><b><a class="link" href="https://www.credly.com/badges/1c300e08-f07b-4241-9514-ff8c1323ae46" target="_blank" rel="noopener">ITS JavaScript ↗</a></b><span>Information Technology Specialist · verified</span></div></div><div class="v">Verified</div></li>
-            <li><div class="l"><div><b>AI &amp; Machine Learning</b><span>Samsung Innovation Campus · 10 weeks · capstone 95.5%, 4th place</span></div></div><div class="v">2025</div></li>
-            <li><div class="l"><div><b>Machine Learning Specialization</b><span>Stanford and DeepLearning.AI on Coursera · Andrew Ng</span></div></div><div class="v">In progress</div></li>
-            <li><div class="l"><div><b>IoT PHPoC certification, 63 hours</b><span>PHPoC South Korea · ISET Charguia</span></div></div><div class="v">Completed</div></li>
-          </ul>
-        </div>
+    <div class="stack" aria-label="Toolkit">
+      <div class="stack-run">
+        <span><img src="assets/logos/python.svg" alt=""/>Python</span><span><img src="assets/logos/opencv.svg" alt=""/>OpenCV</span><span><img src="assets/logos/onnx.svg" alt=""/>ONNX</span><span><img src="assets/logos/nvidia.svg" alt=""/>TensorRT</span><span><img src="assets/logos/langchain.svg" alt=""/>LangChain</span><span><img src="assets/logos/fastapi.svg" alt=""/>FastAPI</span><span><img src="assets/logos/docker.svg" alt=""/>Docker</span><span><img src="assets/logos/mlflow.svg" alt=""/>MLflow</span><span><img src="assets/logos/pandas.svg" alt=""/>pandas</span><span><img src="assets/logos/numpy.svg" alt=""/>NumPy</span><span><img src="assets/logos/jupyter.svg" alt=""/>Jupyter</span><span><img src="assets/logos/nextdotjs.svg" alt=""/>Next.js</span><span><img src="assets/logos/flutter.svg" alt=""/>Flutter</span><span><img src="assets/logos/espressif.svg" alt=""/>ESP32</span><span><img src="assets/logos/mqtt.svg" alt=""/>MQTT</span><span><img src="assets/logos/postgresql.svg" alt=""/>PostgreSQL</span>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="sec contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-bg" aria-hidden="true">
-      <video src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="none"></video>
-    </div>
-    <div class="wrap">
-      <h2 id="contact-title" data-rise>Let's build something measurable.</h2>
-      <p class="contact-lede" data-rise>Open to AI/ML, data engineering and software roles and collaborations, in Tunis or remote. I like clear goals, high standards and teams that care about execution.</p>
-      <ul class="drows">
-        <li data-rise><a href="mailto:chedykorbi2021@gmail.com?subject=Hello%20Chedy">chedykorbi2021@gmail.com</a></li>
-        <li data-rise><a href="https://linkedin.com/in/chedy-korbi-2463a9250/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li data-rise><a href="https://github.com/ChedyKorbi" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li data-rise><a href="tel:+21658239045">+216 58 239 045</a></li>
-      </ul>
-      <div class="contact-cv" data-rise>
-        <a class="btn btn-solid" href="CV_ChedyKorbi_EN.pdf" download>CV in English <span class="arr" aria-hidden="true">↓</span></a>
-        <a class="btn btn-glass" href="CV_ChedyKorbi_FR.pdf" download>CV en français <span class="arr" aria-hidden="true">↓</span></a>
-      </div>
+  <!-- 09 CONTACT: the portal ring -->
+  <section class="contact" id="contact" aria-labelledby="contact-title" data-field="ring" data-hud="Contact">
+    <p class="kicker">Hiring for AI/ML or LLM roles, or need a product built?</p>
+    <h2 id="contact-title" class="contact-title" data-split>Have an idea? <em>Let's build it.</em></h2>
+    <a class="mail" href="mailto:chedykorbi2021@gmail.com?subject=Hello%20Chedy" data-magnetic data-cursor="Write"><span data-scramble>chedykorbi2021@gmail.com</span><i>↗</i></a>
+    <div class="contact-foot">
+      <p><a href="tel:+21658239045">+216 58 239 045</a><br/>La Marsa, Tunis · open to remote</p>
+      <p class="contact-links"><a class="link" href="https://linkedin.com/in/chedy-korbi-2463a9250/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="link" href="https://github.com/ChedyKorbi" target="_blank" rel="noopener">GitHub ↗</a><a class="link" href="CV_ChedyKorbi_EN.pdf" download>CV English ↓</a><a class="link" href="CV_ChedyKorbi_FR.pdf" download>CV français ↓</a></p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <div class="foot-cols">
-      <div><h3>Based in</h3><ul><li>La Marsa, Tunis</li><li>Open to remote</li></ul></div>
-      <div><h3>Pages</h3><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h3>Elsewhere</h3><ul><li><a href="https://github.com/ChedyKorbi" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://linkedin.com/in/chedy-korbi-2463a9250/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-      <div><h3>Languages</h3><ul><li>Arabic</li><li>French</li><li>English</li></ul></div>
-    </div>
-    <div class="foot-word" aria-hidden="true">
-      <svg viewBox="0 0 1000 150" preserveAspectRatio="xMidYMax meet">
-        <defs><linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f8"/><stop offset="1" stop-color="#5a6372"/></linearGradient></defs>
-        <text x="500" y="128" text-anchor="middle" font-size="176" fill="url(#fw)" textLength="1000" lengthAdjust="spacingAndGlyphs">Chedy Korbi</text>
-      </svg>
-    </div>
-    <div class="foot-legal"><span>© <span data-year>2026</span> Chedy Korbi</span><span>Designed and built by hand</span></div>
+  <p class="foot-name" aria-hidden="true">Chedy Korbi</p>
+  <div class="foot-row">
+    <span>© <span data-year>2026</span> Chedy Korbi</span>
+    <span>Built by hand: Three.js, GSAP, no template</span>
+    <a href="#top" class="link">Back to top ↑</a>
   </div>
 </footer>
+
+<div class="hud" aria-hidden="true"><span class="hud-n">01</span><span class="hud-l">Index</span></div>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb-close" type="button" aria-label="Close">Close</button>
+  <figure><img alt=""/><video muted loop playsinline controls></video><figcaption></figcaption></figure>
+</div>
 </body>
 </html>

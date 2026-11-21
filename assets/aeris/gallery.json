@@ -1,0 +1,562 @@
+[
+ {
+  "file": "screenshots/00-overview/aeris-all-portals.jpg",
+  "section": "00-overview",
+  "caption": "All four portals: 12 key screens on one sheet",
+  "width": 2400,
+  "height": 2546
+ },
+ {
+  "file": "screenshots/00-overview/aeris-clinician-sheet.jpg",
+  "section": "00-overview",
+  "caption": "Every clinician screen",
+  "width": 2400,
+  "height": 1922
+ },
+ {
+  "file": "screenshots/00-overview/aeris-patient-sheet.jpg",
+  "section": "00-overview",
+  "caption": "Every patient screen",
+  "width": 2400,
+  "height": 1510
+ },
+ {
+  "file": "screenshots/00-overview/aeris-nurse-admin-sheet.jpg",
+  "section": "00-overview",
+  "caption": "Nurse, admin and sign-in screens",
+  "width": 2400,
+  "height": 1098
+ },
+ {
+  "file": "screenshots/00-overview/aeris-phone-lineup.jpg",
+  "section": "00-overview",
+  "caption": "Eight key screens on a phone",
+  "width": 2400,
+  "height": 974
+ },
+ {
+  "file": "screenshots/00-overview/aeris-ai-loading-states.jpg",
+  "section": "00-overview",
+  "caption": "Loading states while each AI model runs",
+  "width": 2400,
+  "height": 2832
+ },
+ {
+  "file": "screenshots/01-ai-lung-sounds/lung-sounds-encounter.jpg",
+  "section": "01-ai-lung-sounds",
+  "caption": "Lung-sound result in the encounter: per-breath crackles and wheezes probabilities, awaiting clinician review",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/01-ai-lung-sounds/lung-sound-model-card.jpg",
+  "section": "01-ai-lung-sounds",
+  "caption": "Lung-sound model page: data, external test, limits",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/01-ai-lung-sounds/recording-card-doctor.jpg",
+  "section": "01-ai-lung-sounds",
+  "caption": "Doctor's recording card with the AST ensemble output",
+  "width": 1440,
+  "height": 900
+ },
+ {
+  "file": "screenshots/01-ai-lung-sounds/not-analysable-quality-gate.jpg",
+  "section": "01-ai-lung-sounds",
+  "caption": "Quality gate: a recording too poor to analyse is refused, not guessed",
+  "width": 1440,
+  "height": 900
+ },
+ {
+  "file": "screenshots/01-ai-lung-sounds/recording-card-nurse.jpg",
+  "section": "01-ai-lung-sounds",
+  "caption": "Nurse view of the same recording (read-only)",
+  "width": 1440,
+  "height": 900
+ },
+ {
+  "file": "screenshots/01-ai-lung-sounds/lung-sound-running.jpg",
+  "section": "01-ai-lung-sounds",
+  "caption": "Loading state while the audio worker runs",
+  "width": 1404,
+  "height": 460
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/cardiac-risk-encounter.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Cardiac risk in the encounter: probability, thresholds pending clinical sign-off, per-input contributions",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/cardiac-risk-model-card.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Cardiac-risk model page: locked test, leave-one-site-out, fairness audit",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/completed-clinic-variant.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Completed run, clinic variant (11 inputs)",
+  "width": 1114,
+  "height": 1215
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/completed-intake-variant.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Completed run, intake variant (7 inputs)",
+  "width": 1114,
+  "height": 1279
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/abstained-missing-age.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "The model abstains when a required input is missing",
+  "width": 1114,
+  "height": 997
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/abstained-out-of-range.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "The model abstains on an out-of-range value instead of extrapolating",
+  "width": 1114,
+  "height": 997
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/service-unavailable.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Worker down: the platform says so instead of inventing a result",
+  "width": 1114,
+  "height": 997
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/run-history.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Immutable run history with model version",
+  "width": 1114,
+  "height": 1251
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/nurse-read-only.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Nurse sees the result read-only",
+  "width": 550,
+  "height": 673
+ },
+ {
+  "file": "screenshots/02-ai-cardiac-risk/cardiac-risk-panel.jpg",
+  "section": "02-ai-cardiac-risk",
+  "caption": "Cardiac-risk panel",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/xray-imaging-tab.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "Imaging tab: upload one frontal chest X-ray and run the model",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/xray-upload-checks.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "Upload staged with view position and image-quality checks",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/xray-reading.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "Reading view with calibrated probabilities and thresholds",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/xray-focus.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "Focus mode on one finding",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/xray-focus-atelectasis.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "Atelectasis focus with heatmap",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/xray-model-page.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "X-ray model page: locked-test macro AUROC 0.755, target not met, stated plainly",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/gradcam-pneumonia.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "Grad-CAM heatmap for pneumonia over the radiograph",
+  "width": 1024,
+  "height": 1024
+ },
+ {
+  "file": "screenshots/03-ai-chest-xray/gradcam-atelectasis.jpg",
+  "section": "03-ai-chest-xray",
+  "caption": "Grad-CAM heatmap for atelectasis over the radiograph",
+  "width": 1024,
+  "height": 1024
+ },
+ {
+  "file": "screenshots/04-ai-deterioration/deterioration-model-page.jpg",
+  "section": "04-ai-deterioration",
+  "caption": "Deterioration model page: LightGBM on hourly vital-sign trends, sepsis within 6 h",
+  "width": 1600,
+  "height": 1670
+ },
+ {
+  "file": "screenshots/04-ai-deterioration/bedside-risk-view.jpg",
+  "section": "04-ai-deterioration",
+  "caption": "Bedside view: hourly vitals and risk trend, alarm threshold pending clinical sign-off",
+  "width": 1600,
+  "height": 1000
+ },
+ {
+  "file": "screenshots/04-ai-deterioration/bedside-encounter.jpg",
+  "section": "04-ai-deterioration",
+  "caption": "Bedside panel inside the encounter",
+  "width": 1600,
+  "height": 1419
+ },
+ {
+  "file": "screenshots/05-ai-llm-assistant/clinical-assistant.jpg",
+  "section": "05-ai-llm-assistant",
+  "caption": "Grounded clinical assistant: answers only from the authorised record, every claim cited (S1, S2...)",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/05-ai-llm-assistant/assistant-answer.jpg",
+  "section": "05-ai-llm-assistant",
+  "caption": "Assistant answer with verified citations",
+  "width": 1920,
+  "height": 1080
+ },
+ {
+  "file": "screenshots/05-ai-llm-assistant/assistant-thinking.jpg",
+  "section": "05-ai-llm-assistant",
+  "caption": "Assistant while it answers",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/05-ai-llm-assistant/encounter-brief.jpg",
+  "section": "05-ai-llm-assistant",
+  "caption": "AI encounter brief loading",
+  "width": 1448,
+  "height": 426
+ },
+ {
+  "file": "screenshots/05-ai-llm-assistant/patient-assistant.jpg",
+  "section": "05-ai-llm-assistant",
+  "caption": "Patient assistant: released content only, no risk output",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/05-ai-llm-assistant/guideline-corpus.jpg",
+  "section": "05-ai-llm-assistant",
+  "caption": "Admin: guideline corpus the assistant cites",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/05-ai-llm-assistant/ai-models-registry.jpg",
+  "section": "05-ai-llm-assistant",
+  "caption": "AI models registry: every model, version and status",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/triage-queue.jpg",
+  "section": "06-clinician",
+  "caption": "Triage queue",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/queue-and-worklist.jpg",
+  "section": "06-clinician",
+  "caption": "Queue and worklist",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/appointments.jpg",
+  "section": "06-clinician",
+  "caption": "Appointments",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/patients.jpg",
+  "section": "06-clinician",
+  "caption": "Patient list",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/patient-chart.jpg",
+  "section": "06-clinician",
+  "caption": "Patient chart",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/encounter-overview.jpg",
+  "section": "06-clinician",
+  "caption": "Encounter overview: every piece of evidence in one record",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/encounter-decisions.jpg",
+  "section": "06-clinician",
+  "caption": "Decisions: the clinician accepts or overrides each AI result; the original is kept",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/messages.jpg",
+  "section": "06-clinician",
+  "caption": "Messages",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/availability.jpg",
+  "section": "06-clinician",
+  "caption": "Availability",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/06-clinician/command-palette.jpg",
+  "section": "06-clinician",
+  "caption": "Command palette",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/nurse-queue.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Nurse encounter queue",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/nurse-encounter.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Nurse encounter: vitals and recordings",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/nurse-arrivals.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Arrivals and check-in",
+  "width": 1600,
+  "height": 1016
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/nurse-ward.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Ward board: beds, patients, hourly vitals due",
+  "width": 1600,
+  "height": 1057
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/shift-handoff.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Shift handoff",
+  "width": 1600,
+  "height": 1000
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/hourly-vitals-form.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Hourly vitals entry",
+  "width": 1600,
+  "height": 3138
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/doctor-ward.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Doctor's ward view",
+  "width": 1600,
+  "height": 1792
+ },
+ {
+  "file": "screenshots/07-nurse-and-wards/admission.jpg",
+  "section": "07-nurse-and-wards",
+  "caption": "Admission to a bed",
+  "width": 1600,
+  "height": 1000
+ },
+ {
+  "file": "screenshots/08-patient/overview.jpg",
+  "section": "08-patient",
+  "caption": "Patient home",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/appointments.jpg",
+  "section": "08-patient",
+  "caption": "Appointments",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/find-a-doctor.jpg",
+  "section": "08-patient",
+  "caption": "Find a doctor",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/doctor-profile.jpg",
+  "section": "08-patient",
+  "caption": "Doctor profile and booking",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/records.jpg",
+  "section": "08-patient",
+  "caption": "Released records",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/health-log.jpg",
+  "section": "08-patient",
+  "caption": "Health log",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/messages.jpg",
+  "section": "08-patient",
+  "caption": "Messages with the care team",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/symptom-guide.jpg",
+  "section": "08-patient",
+  "caption": "Symptom guide",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/08-patient/ai-in-my-care.jpg",
+  "section": "08-patient",
+  "caption": "AI in my care: what the models do, in plain words",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/09-admin/overview.jpg",
+  "section": "09-admin",
+  "caption": "Admin overview",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/09-admin/models-and-users.jpg",
+  "section": "09-admin",
+  "caption": "Models and users",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/09-admin/facility-layout.jpg",
+  "section": "09-admin",
+  "caption": "Facility layout: units, rooms, beds, nurse coverage",
+  "width": 1600,
+  "height": 2424
+ },
+ {
+  "file": "screenshots/09-admin/sign-in.jpg",
+  "section": "09-admin",
+  "caption": "Sign in",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/09-admin/sign-up.jpg",
+  "section": "09-admin",
+  "caption": "Sign up",
+  "width": 1920,
+  "height": 1200
+ },
+ {
+  "file": "screenshots/10-phone/doctor-encounter.jpg",
+  "section": "10-phone",
+  "caption": "Encounter on a phone",
+  "width": 900,
+  "height": 1948
+ },
+ {
+  "file": "screenshots/10-phone/doctor-lung-sounds.jpg",
+  "section": "10-phone",
+  "caption": "Lung sounds on a phone",
+  "width": 900,
+  "height": 1948
+ },
+ {
+  "file": "screenshots/10-phone/doctor-cardiac-risk.jpg",
+  "section": "10-phone",
+  "caption": "Cardiac risk on a phone",
+  "width": 900,
+  "height": 1948
+ },
+ {
+  "file": "screenshots/10-phone/doctor-assistant.jpg",
+  "section": "10-phone",
+  "caption": "Assistant on a phone",
+  "width": 900,
+  "height": 1948
+ },
+ {
+  "file": "screenshots/10-phone/doctor-queue.jpg",
+  "section": "10-phone",
+  "caption": "Triage queue on a phone",
+  "width": 900,
+  "height": 1948
+ },
+ {
+  "file": "screenshots/10-phone/patient-home.jpg",
+  "section": "10-phone",
+  "caption": "Patient home on a phone",
+  "width": 900,
+  "height": 1948
+ },
+ {
+  "file": "screenshots/10-phone/patient-assistant.jpg",
+  "section": "10-phone",
+  "caption": "Patient assistant on a phone",
+  "width": 900,
+  "height": 1948
+ },
+ {
+  "file": "screenshots/10-phone/nurse-encounter.jpg",
+  "section": "10-phone",
+  "caption": "Nurse encounter on a phone",
+  "width": 900,
+  "height": 1948
+ }
+]
