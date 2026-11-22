@@ -1,0 +1,11 @@
+# local tooling and sources, not part of the site
+.claude
+.taste-skill
+.git
+*.docx
+*.md
+cv
+netlify.toml
+
+# 213 MB duplicate of assets/courtvision-ai/videos/01_pitch_film_2min46.mp4
+assets/courtvision/courtvision_pitch.mp4
