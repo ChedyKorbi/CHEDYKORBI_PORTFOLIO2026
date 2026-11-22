@@ -14,11 +14,11 @@ const PROJECTS = [
   { name: 'AERIS', href: 'project-aeris-case-study.html', ev: '0.89 AUROC, heart-disease risk', main: 1,
     tags: 'clinical health audio transformer deep-learning multimodal rag nlp pytorch springboot python' },
   { name: 'FinSight AI', href: 'project-finsight-case-study.html', ev: '0.534 PR-AUC on fraud vs 0.104', main: 1,
-    tags: 'fraud credit forecasting calibration tabular xgboost lightgbm explainability llm fastapi springboot python' },
+    tags: 'fraud credit forecasting calibration tabular xgboost lightgbm explainability llm agents fastapi springboot python' },
   { name: 'RaceDeck F1', href: 'project-racedeck-case-study.html', ev: '1.33 s pace error vs 11.31 s', main: 1,
     tags: 'f1 sports simulation forecasting tabular mlops mlflow fastapi docker python' },
   { name: 'SENTINEL', href: 'project-sentinel-case-study.html', ev: 'safety rules at 20 Hz on the device', main: 0,
-    tags: 'iot esp32 edge safety llm realtime fastapi cpp' },
+    tags: 'iot esp32 edge safety llm agents realtime fastapi cpp' },
   { name: 'Report Generator', href: 'project-intelligent-report-generator-case-study.html', ev: 'capstone 95.5%, 4th place', main: 0,
     tags: 'vision nlp multimodal deep-learning llm tensorflow clinical' },
   { name: 'Segmentation Lab', href: 'project-customer-segmentation-case-study.html', ev: 'RFM clusters with explanations', main: 0,
@@ -28,7 +28,7 @@ const PROJECTS = [
   { name: 'PawTracker', href: 'project-pawtracker-case-study.html', ev: '50+ users, sub-second latency', main: 0,
     tags: 'iot esp32 mqtt health tabular realtime mobile android' },
   { name: 'SPIRAW', href: 'internship-spiraw-case-study.html', ev: 'R² 0.96 from biomass images', main: 0,
-    tags: 'vision deep-learning pytorch regression explainability llm mobile flutter' },
+    tags: 'vision deep-learning pytorch regression explainability llm agents mobile flutter' },
   { name: 'SCIO', href: 'project-nutritionist-app-case-study.html', ev: 'explainable product score', main: 0,
     tags: 'mobile flutter tabular explainability health' },
   { name: 'ATASMIYA', href: 'project-atasmiya-case-study.html', ev: 'QR checks, GPS anti-fraud', main: 0,
@@ -42,7 +42,7 @@ const SYN = {
   video: 'vision tracking', detection: 'detection', detect: 'detection', object: 'detection', tracking: 'tracking', track: 'tracking',
   yolo: 'yolo', opencv: 'opencv', onnx: 'onnx', tensorrt: 'tensorrt', homography: 'homography',
   rag: 'rag retrieval', retrieval: 'retrieval', search: 'retrieval', llm: 'llm', llms: 'llm', gpt: 'llm', genai: 'llm',
-  chatbot: 'llm nlp', assistant: 'llm', agent: 'llm', nlp: 'nlp', text: 'nlp', language: 'nlp llm', embeddings: 'embeddings', vector: 'embeddings',
+  chatbot: 'llm nlp', assistant: 'llm', agent: 'llm agents', nlp: 'nlp', text: 'nlp', language: 'nlp llm', embeddings: 'embeddings', vector: 'embeddings',
   citation: 'citations', citations: 'citations', evaluation: 'evaluation', eval: 'evaluation', reranking: 'reranking',
   fraud: 'fraud', credit: 'credit', risk: 'credit fraud', finance: 'fraud credit forecasting', fintech: 'fraud credit forecasting',
   forecast: 'forecasting', forecasting: 'forecasting', 'time series': 'forecasting', calibration: 'calibration', calibrated: 'calibration',
@@ -54,6 +54,13 @@ const SYN = {
   pytorch: 'pytorch', tensorflow: 'tensorflow', transformer: 'transformer', transformers: 'transformer', 'deep learning': 'deep-learning',
   dl: 'deep-learning', cnn: 'deep-learning vision', multimodal: 'multimodal', explainability: 'explainability', shap: 'explainability', xai: 'explainability',
   mobile: 'mobile', flutter: 'flutter', android: 'android', web: 'web', 'full stack': 'web', fullstack: 'web', ecommerce: 'ecommerce', stripe: 'ecommerce',
+  ml: 'tabular forecasting calibration xgboost lightgbm clustering regression deep-learning', 'machine learning': 'tabular forecasting calibration xgboost lightgbm clustering regression deep-learning',
+  ai: 'deep-learning llm vision tabular multimodal', 'artificial intelligence': 'deep-learning llm vision tabular multimodal', 'data science': 'tabular forecasting clustering explainability',
+  data: 'tabular forecasting clustering', analytics: 'tabular clustering forecasting', model: 'deep-learning tabular', models: 'deep-learning tabular', prediction: 'forecasting tabular', predictive: 'forecasting tabular',
+  agentic: 'llm agents', langchain: 'llm rag', openai: 'llm', 'generative ai': 'llm', chat: 'llm nlp', copilot: 'llm', 'x-ray': 'clinical vision', xray: 'clinical vision', radiology: 'clinical vision',
+  app: 'mobile web', apps: 'mobile web', ios: 'mobile flutter', kotlin: 'android mobile', react: 'web nextjs', frontend: 'web nextjs', backend: 'fastapi springboot', api: 'fastapi', java: 'springboot android',
+  'full-stack': 'web', website: 'web', saas: 'web', dashboard: 'web', freelance: 'mobile web ecommerce', client: 'mobile web ecommerce', drone: 'iot edge safety', robotics: 'iot edge',
+  bank: 'fraud credit', banking: 'fraud credit', loan: 'credit', anomaly: 'fraud',
   security: 'security', 'real-time': 'realtime', realtime: 'realtime', safety: 'safety', python: 'python', 'c++': 'cpp', spring: 'springboot', nextjs: 'nextjs'
 };
 
@@ -76,7 +83,14 @@ const queryTags = q => {
     const re = new RegExp(`\\s${k.replace(/[+\-]/g, m => '\\' + m)}s?\\s`);
     if (re.test(s)) { SYN[k].split(' ').forEach(t => hit.add(t)); s = s.replace(re, ' '); }
   });
-  s.split(/\s+/).forEach(w => { if (TAGS.includes(w)) hit.add(w); });
+  s.split(/\s+/).forEach(w => {
+    if (!w) return;
+    if (TAGS.includes(w)) { hit.add(w); return; }
+    if (w.length >= 3) {
+      TAGS.forEach(t => { if (t.startsWith(w)) hit.add(t); });
+      PROJECTS.forEach(p => { if (p.name.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(w)) p.t.forEach(t => hit.add(t)); });
+    }
+  });
   return [...hit].filter(t => TAGS.includes(t));
 };
 const search = q => {
@@ -85,7 +99,7 @@ const search = q => {
   const qv = TAGS.map((t, j) => qt.includes(t) ? idf[j] : 0);
   const qn = Math.hypot(...qv);
   const res = X.map((x, i) => ({ i, s: x.reduce((a, v, j) => a + v * qv[j], 0) / qn }))
-    .map(r => ({ ...r, s: Math.min(1, r.s * (PROJECTS[r.i].main ? 1.08 : 1)) })).filter(r => r.s > 0.05).sort((a, b) => b.s - a.s).slice(0, 3);
+    .map(r => ({ ...r, s: Math.min(1, r.s * (PROJECTS[r.i].main ? 1.15 : 1)) })).filter(r => r.s > 0.05).sort((a, b) => b.s - a.s).slice(0, 3);
   return { tags: qt, res };
 };
 
@@ -103,7 +117,7 @@ const render = q => {
   if (q.trim() && !res.length) {
     const li = document.createElement('li');
     li.className = 'none';
-    li.textContent = `Nothing matches “${q.trim()}” yet. Try tracking, RAG, fraud or ESP32.`;
+    li.textContent = `Nothing matches “${q.trim()}” yet. Try ML, computer vision, RAG, mobile or ESP32.`;
     out.append(li);
   }
   res.forEach(r => {
@@ -175,7 +189,7 @@ const start = async () => {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
   catch { win.classList.add('map-fallback'); return; }
-  const C = { white: 0xeef0f4, pale: 0x9aa3b5, edge: 0x6f5cff, tag: 0x6c7fa6, accent: 0xa6ecff };
+  const C = { white: 0xf2f1ee, pale: 0xa9a7a2, edge: 0x5c5b58, tag: 0x8a8884, accent: 0x5b95ff };
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);

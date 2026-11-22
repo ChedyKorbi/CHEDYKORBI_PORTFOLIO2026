@@ -11,7 +11,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const canvas = document.getElementById('field');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = matchMedia('(max-width: 760px)').matches;
-const N = phone ? 11000 : 24000;
+const N = phone ? 7000 : 15000;
 const SHAPES = ['cloud', 'landscape', 'layers', 'stars', 'ring'];
 
 let seed = 1234567;
@@ -117,7 +117,7 @@ const uniforms = {
   uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uProg: { value: 0 },
   uMouse: { value: new THREE.Vector2(9, 9) }, uAspect: { value: 1 }, uPixel: { value: 1 },
   uAlpha: { value: 1 }, uSize: { value: phone ? 1.25 : 1 },
-  uIce: { value: new THREE.Color('#a6ecff') }, uViolet: { value: new THREE.Color('#8d7bff') }
+  uIce: { value: new THREE.Color('#ffffff') }, uViolet: { value: new THREE.Color('#5c5b58') }
 };
 const pick = SHAPES.map((k, i) => `if(s==${i}) return p_${k};`).join('');
 const mat = new THREE.ShaderMaterial({
@@ -130,6 +130,7 @@ const mat = new THREE.ShaderMaterial({
     uniform vec3 uIce, uViolet;
     varying vec3 vColor; varying float vA;
     vec3 shape(int s){ ${pick} return p_cloud; }
+    float dens(int s){ return s==3 ? step(0.62, aSeed) : 1.0; }
     vec3 motion(int s, vec3 p){
       if(s==3){ p.z = mod(p.z + uTime*2.2 + 46.0, 60.0) - 46.0; }
       if(s==4){ float a = uTime*0.12 + (6.0 - length(p.xy))*0.05*sin(uTime*.3); float c=cos(a), si=sin(a); p.xy = mat2(c,-si,si,c)*p.xy; }
@@ -143,7 +144,9 @@ const mat = new THREE.ShaderMaterial({
       vec3 a = motion(f, shape(f)), b = motion(t, shape(t));
       vec3 p = mix(a, b, k);
       // in flight, particles lift off their path a little
-      p += sin(vec3(aSeed*40.0, aSeed*57.0, aSeed*23.0) + uTime*0.6) * (0.07 + 1.4*k*(1.0-k));
+      float fly = k*(1.0-k);
+      p += sin(vec3(aSeed*40.0, aSeed*57.0, aSeed*23.0) + uTime*0.6) * (0.06 + 2.2*fly);
+      p += normalize(p + 1e-4) * fly * (2.0 + aSeed*7.0);
       vec4 mv = modelViewMatrix * vec4(p, 1.0);
       vec4 clip = projectionMatrix * mv;
       vec2 ndc = clip.xy/clip.w;
@@ -157,8 +160,11 @@ const mat = new THREE.ShaderMaterial({
       gl_PointSize = uSize * uPixel * (2.2 + aSeed*2.6 + spark*3.0) * (16.0 / -mv.z);
       float h = smoothstep(-5.0, 5.0, p.y + aSeed*3.0 - 1.5);
       vColor = mix(uViolet, uIce, h);
-      vColor = mix(vColor, vec3(1.0), spark*0.8 + push*4.0);
-      vA = (0.38 + aSeed*0.5) * clamp(1.0 - (-mv.z - 22.0)/40.0, 0.12, 1.0);
+      // a few sparks run blue, and more of them catch it in flight
+      vec3 blue = vec3(0.30, 0.55, 1.0);
+      vColor = mix(vColor, blue, spark*0.9 + fly*step(0.82, aSeed)*1.8);
+      vColor = mix(vColor, vec3(1.0), push*4.0);
+      vA = (0.3 + aSeed*0.45) * clamp(1.0 - (-mv.z - 22.0)/40.0, 0.12, 1.0) * mix(dens(f), dens(t), k) * (1.0 + fly*1.5);
     }`,
   fragmentShader: `
     uniform float uAlpha;
@@ -188,7 +194,7 @@ const pathMat = new THREE.ShaderMaterial({
       gl_PointSize = uPixel*(3.0 + head*16.0)*(16.0 / -mv.z); }`,
   fragmentShader: `uniform float uAlpha; varying float vA;
     void main(){ float r = length(gl_PointCoord-0.5); float a = smoothstep(0.5,0.0,r);
-      gl_FragColor = vec4(vec3(0.85,0.97,1.0), a*vA*uAlpha); }`
+      gl_FragColor = vec4(vec3(1.0), a*vA*uAlpha); }`
 });
 const pathPts = new THREE.Points(pg, pathMat);
 pathPts.frustumCulled = false;
@@ -206,7 +212,8 @@ size(); addEventListener('resize', size);
 /* ---------- scroll → shape ---------- */
 const secs = [...document.querySelectorAll('[data-field]')].map(el => ({ el, f: el.dataset.field }));
 const idOf = f => Math.max(0, SHAPES.indexOf(f === 'off' ? 'stars' : f));
-const alphaOf = f => f === 'off' ? 0 : f === 'stars' ? 0.75 : (phone && f === 'layers') ? 0.35 : 1;
+// dense shapes only where nothing has to be read over them; quiet space everywhere else
+const alphaOf = f => ({ off: 0, stars: 0.55, landscape: 0.42, layers: 0.3, cloud: 0.85, ring: 0.8 })[f] ?? 0.5;
 let state = { from: 0, to: 0, prog: 0, alpha: 1, land: 0 };
 const readScroll = () => {
   const vh = innerHeight, c = vh * 0.5;

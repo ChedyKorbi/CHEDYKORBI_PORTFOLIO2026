@@ -75,10 +75,10 @@
   const mfWords = $$('.mf-text .w');
 
   /* ---------- reveals ---------- */
-  const revealSel = ['.hero-meta', '.hero-foot', '.mf-nums', '.work-intro p', '.work-count', '.sx-head p', '.gal-head p', '.search-panel > p', '.ask', '.more-head p', '.more-list li', '.xp-head p', '.xp-group', '.about-lead', '.about-text > p:not(.about-lead)', '.certs', '.stack', '.contact .kicker', '.mail', '.contact-foot', '.foot-row'];
+  const revealSel = ['.hero-meta', '.hero-foot', '.mf-nums', '.work-intro p', '.work-side p', '.work-count', '.xp-sum', '.sx-head p', '.gal-head p', '.search-panel > p', '.ask', '.more-head p', '.more-list li', '.xp-head p', '.xp-gt', '.xrow', '.creds-head p', '.creds-next', '.about-lead', '.about-text > p:not(.about-lead)', '.facts', '.about-portrait figcaption', '.stack', '.contact .kicker', '.mail', '.contact-foot', '.foot-row'];
   const reveals = $$(revealSel.join(','));
   reveals.forEach(el => el.classList.add('reveal'));
-  $$('.about-portrait').forEach(el => el.classList.add('clip'));
+  $$('.ap-frame').forEach(el => el.classList.add('clip'));
   const io = new IntersectionObserver(es => {
     let n = 0;
     es.forEach(e => {
@@ -87,7 +87,10 @@
       e.target.classList.add('in'); io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  const startReveals = () => [...reveals, ...splits.filter(s => !s.closest('.hero')), ...$$('.clip')].forEach(el => io.observe(el));
+  const startReveals = () => {
+    [...reveals, ...splits.filter(s => !s.closest('.hero')), ...$$('.clip')].forEach(el => io.observe(el));
+    const hf = $('.hero-foot'); hf && setTimeout(() => hf.classList.add('in'), 350); // it sits on the fold line, so it never crosses the margin
+  };
 
   /* ---------- loader and intro ---------- */
   const loader = $('.loader');
@@ -136,8 +139,71 @@
   const progress = $('.progress i');
   let lastY = scrollY, hudCur = -1;
 
-  /* ---------- work: horizontal run ---------- */
-  const work = $('.work'), track = $('.work-track'), panels = $$('.wp');
+  /* ---------- work: a deck of cinematic cards; the front one flips away to reveal the next ---------- */
+  const deckPin = $('.deck-pin'), pdeck = $('.pdeck'), pcs = $$('.pc'), deckBtns = $$('.deck-nav button'), dcCur = $('.dc-cur');
+  let pcCur = -1, deckVis = false, deckST = null;
+  const pcVid = () => pcs.forEach((c, i) => {
+    const v = $('video', c); if (!v) return;
+    const on = !reduce && (deckST ? deckVis && i === pcCur : c.dataset.near === '1');
+    if (on) { if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } } else if (!v.paused) v.pause();
+  });
+  const setPc = i => {
+    if (i === pcCur) return;
+    pcCur = i;
+    pcs.forEach((c, k) => {
+      const d = k - i;
+      c.style.setProperty('--d', Math.max(0, Math.min(d, 3)));
+      c.dataset.s = d < 0 ? 'gone' : d === 0 ? 'cur' : d < 3 ? 'behind' : 'deep';
+      c.style.zIndex = d < 0 ? 40 + d : 20 - d; // the card that just left flies over the deck
+      c.inert = d !== 0;
+      if (d !== 0) $('.pc-in', c).style.transform = '';
+    });
+    deckBtns.forEach((btn, k) => btn.setAttribute('aria-current', k === i));
+    if (dcCur) dcCur.textContent = String(i + 1).padStart(2, '0');
+    pcVid();
+  };
+  const resetDeck = () => {
+    deckST = null; pcCur = -1;
+    pcs.forEach(c => { c.inert = false; c.removeAttribute('data-s'); c.style.removeProperty('--d'); c.style.zIndex = ''; $('.pc-in', c).style.transform = ''; });
+  };
+  deckBtns.forEach((btn, k) => btn.addEventListener('click', () => {
+    if (deckST) {
+      const y = deckST.start + (deckST.end - deckST.start) * k / (pcs.length - 1) + 2;
+      lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
+    } else pcs[k].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  if (pdeck && fine && !reduce) {
+    pdeck.addEventListener('pointermove', e => {
+      if (!deckST || pcCur < 0) return;
+      const r = pdeck.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      $('.pc-in', pcs[pcCur]).style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
+    });
+    pdeck.addEventListener('pointerleave', () => { if (pcCur >= 0) $('.pc-in', pcs[pcCur]).style.transform = ''; });
+  }
+  const pcObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.target === deckPin) deckVis = e.isIntersecting; else e.target.dataset.near = e.isIntersecting ? '1' : '';
+    pcVid();
+  }), { threshold: 0.2 });
+  if (deckPin) pcObs.observe(deckPin);
+  pcs.forEach(c => pcObs.observe(c));
+  // the whole front of a card opens its case study, not just the title and links
+  pcs.forEach(c => {
+    const front = $('.pc-front', c), href = $('h3 a', c)?.getAttribute('href');
+    if (!front || !href) return;
+    front.addEventListener('click', e => {
+      if (e.target.closest('a,button') || String(getSelection())) return;
+      e.metaKey || e.ctrlKey ? window.open(href, '_blank') : (location.href = href);
+    });
+  });
+  // a click on a card peeking out behind the front one brings it forward
+  pdeck && pdeck.addEventListener('click', e => {
+    if (!deckST || e.target !== pdeck || pcCur >= pcs.length - 1) return;
+    const next = pcs[pcCur + 1].getBoundingClientRect(), front = pcs[pcCur].getBoundingClientRect();
+    if (e.clientY < front.top && e.clientY >= next.top - 60) deckBtns[pcCur + 1]?.click();
+  });
+
+  /* ---------- experience: a horizontal run of chapters ---------- */
+  const xpPin = $('.xp-pin'), track = $('.xp-track'), panels = $$('.xp .wp');
   const playIfNear = () => {
     panels.forEach(p => {
       const v = $('video', p); if (!v) return;
@@ -157,6 +223,24 @@
     });
   };
 
+  /* ---------- experience: the year rolls like an odometer, digit by digit ---------- */
+  const xPanels = $$('.xp-p'), odo = $$('.odo-d'), xG = $('.xp-now-g'), xN = $('.xp-now-n'), xBar = $('.xp-bar');
+  let xCur = -1;
+  const pad2 = n => String(n).padStart(2, '0');
+  const setXp = i => {
+    if (i === xCur || i < 0 || !odo.length) return;
+    xCur = i;
+    const q = xPanels[i];
+    [...q.dataset.y].forEach((d, k) => odo[k] && odo[k].style.setProperty('--n', d));
+    xG.textContent = q.dataset.g;
+    xN.textContent = `${pad2(i + 1)} / ${pad2(xPanels.length)}`;
+  };
+  const xpUpdate = () => {
+    let b = -1, bd = Infinity; const c = innerWidth / 2;
+    xPanels.forEach((q, k) => { const r = q.getBoundingClientRect(); const d = Math.abs(r.left + r.width * 0.35 - c); if (d < bd) { bd = d; b = k; } });
+    setXp(b);
+  };
+
   /* ---------- stack ---------- */
   const caps = $$('.cap'), plates = $$('.plate'), iso = $('.sx-iso');
   let capCur = -1;
@@ -166,39 +250,64 @@
     plates.forEach((p, k) => { p.classList.toggle('on', k === i); p.classList.toggle('past', k > i); });
   };
 
-  /* ---------- gallery ring ---------- */
-  const ringWrap = $('.ring-wrap'), ring = $('.ring'), items = $$('.gi');
-  items.forEach((f, i) => {
+  /* ---------- gallery ring: filter by project, the ring deals the frames out ---------- */
+  const ringWrap = $('.ring-wrap'), ring = $('.ring'), items = $$('.gi'), galChips = $$('.gal-filter button');
+  const openFig = f => openLb(f.dataset.video || f.dataset.full || f.dataset.src, f.querySelector('figcaption').innerHTML, !!f.dataset.video);
+  const mount = f => { // media is created only when a frame is first shown
+    if (f.dataset.mounted) return; f.dataset.mounted = '1';
     let media;
-    if (f.dataset.video) { media = document.createElement('video'); Object.assign(media, { muted: true, loop: true, playsInline: true, preload: 'none' }); media.poster = f.dataset.src; media.src = f.dataset.video; media.setAttribute('muted', ''); }
-    else { media = document.createElement('img'); media.src = f.dataset.src; media.loading = 'lazy'; media.alt = ''; }
+    if (f.dataset.video) { media = document.createElement('video'); Object.assign(media, { muted: true, loop: true, playsInline: true, preload: 'none' }); media.setAttribute('muted', ''); media.poster = f.dataset.src; media.src = f.dataset.video; }
+    else { media = document.createElement('img'); media.src = f.dataset.src; media.decoding = 'async'; media.alt = ''; }
+    if (f.dataset.pos) media.style.objectPosition = f.dataset.pos;
     f.prepend(media);
+  };
+  items.forEach(f => {
     f.tabIndex = 0;
     f.setAttribute('aria-label', `Open: ${f.querySelector('figcaption').textContent}`);
-    f.addEventListener('click', () => { if (!ringDragMoved) openLb(f.dataset.video || f.dataset.src, f.querySelector('figcaption').innerHTML, !!f.dataset.video); });
-    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(f.dataset.video || f.dataset.src, f.querySelector('figcaption').innerHTML, !!f.dataset.video); } });
+    f.addEventListener('click', () => { if (!ringDragMoved) openFig(f); });
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFig(f); } });
   });
-  let ringScroll = 0, ringDrag = 0, ringVel = 0, ringDragging = false, ringDragMoved = false, ringPx = 0, ringR = 600;
+  let shown = items, galIn = false;
+  let ringScroll = 0, ringDrag = 0, ringVel = 0, ringDragging = false, ringDragMoved = false, ringPx = 0, ringR = 600, deal = 1;
   const layoutRing = () => {
     if (!desk.matches || !motion) { items.forEach(f => { f.style.transform = ''; f.style.opacity = ''; }); return; }
-    const w = items[0].offsetWidth;
-    ringR = Math.max(420, (w * 1.18 * items.length) / (2 * Math.PI));
+    ring.style.setProperty('--wk', clamp(16 / Math.max(1, shown.length), 1, 1.32).toFixed(3)); // fewer frames, bigger frames
+    const w = (shown[0] || items[0]).offsetWidth;
+    ringR = Math.max(760, (w * 1.16 * shown.length) / (2 * Math.PI));
   };
   const drawRing = () => {
     if (!desk.matches || !motion) return;
-    const rot = ringScroll * 300 + ringDrag;
-    ring.style.transform = `translateZ(${-ringR * 0.55}px) rotateX(-9deg) rotateY(${rot.toFixed(2)}deg)`;
-    items.forEach((f, i) => {
-      const a = i / items.length * 360;
-      f.style.transform = `rotateY(${a}deg) translateZ(${ringR.toFixed(0)}px)`;
+    const rot = ringScroll * 300 + ringDrag, n = shown.length, e = 1 - Math.pow(1 - deal, 3);
+    ring.style.transform = `translateZ(${-ringR * 0.55}px) rotateX(-5deg) rotateY(${rot.toFixed(2)}deg)`;
+    shown.forEach((f, i) => {
+      const a = i / n * 360 + (1 - e) * 90;
+      f.style.transform = `rotateY(${a.toFixed(2)}deg) translateZ(${(ringR * e).toFixed(0)}px)`;
       const facing = Math.cos((a + rot) * Math.PI / 180);
-      f.style.opacity = (0.18 + 0.82 * clamp((facing + 0.2) / 1.2)).toFixed(3);
+      f.style.opacity = (e * (0.12 + 0.88 * clamp((facing + 0.15) / 1.15))).toFixed(3);
       f.style.zIndex = Math.round(facing * 100) + 100;
-      f.style.pointerEvents = facing > 0.2 ? '' : 'none';
+      f.style.pointerEvents = facing > 0.25 ? '' : 'none';
+      const v = f.querySelector('video');
+      if (v) { if (galIn && facing > 0.55 && !reduce) { if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }
     });
   };
+  const filterGal = key => {
+    galChips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === key));
+    shown = items.filter(f => key === 'all' ? f.hasAttribute('data-all') : f.dataset.p === key);
+    items.forEach(f => { const on = shown.includes(f); f.hidden = !on; if (!on) { const v = f.querySelector('video'); v && v.pause(); } });
+    shown.forEach(mount);
+    if (!desk.matches || !motion) { ring.scrollTo && ring.scrollTo({ left: 0 }); return; }
+    layoutRing(); ringDrag = -ringScroll * 300; ringVel = 0; // the first frame of the set faces you
+    const t0 = performance.now();
+    deal = 0;
+    const step = now => { deal = clamp((now - t0) / 1100); drawRing(); if (deal < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  galChips.forEach(c => c.addEventListener('click', () => filterGal(c.dataset.f)));
+  shown = items.filter(f => f.hasAttribute('data-all'));
+  items.forEach(f => { f.hidden = !shown.includes(f); });
+  shown.forEach(mount);
   if (ringWrap) {
-    ringWrap.addEventListener('pointerdown', e => { if (!desk.matches || !motion) return; ringDragging = true; ringDragMoved = false; ringPx = e.clientX; ringVel = 0; ringWrap.classList.add('drag'); });
+    ringWrap.addEventListener('pointerdown', e => { if (!desk.matches || !motion || e.target.closest('.gal-filter')) return; ringDragging = true; ringDragMoved = false; ringPx = e.clientX; ringVel = 0; ringWrap.classList.add('drag'); });
     addEventListener('pointermove', e => { if (!ringDragging) return; const dx = e.clientX - ringPx; ringPx = e.clientX; if (Math.abs(dx) > 1) ringDragMoved = true; ringDrag += dx * 0.18; ringVel = dx * 0.18; drawRing(); });
     addEventListener('pointerup', () => { if (!ringDragging) return; ringDragging = false; ringWrap.classList.remove('drag'); setTimeout(() => { ringDragMoved = false; }, 0); });
   }
@@ -207,7 +316,9 @@
     requestAnimationFrame(inertia);
   };
   const galVidObs = new IntersectionObserver(es => es.forEach(e => {
-    $$('video', e.target).forEach(v => { if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+    galIn = e.isIntersecting;
+    if (!desk.matches || !motion) $$('.gi:not([hidden]) video', e.target).forEach(v => { if (galIn && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+    else drawRing();
   }), { threshold: 0.1 });
   const gal = $('.gallery'); if (gal) galVidObs.observe(gal);
 
@@ -241,7 +352,8 @@
     addEventListener('pointermove', e => {
       tcx = e.clientX; tcy = e.clientY; thx = e.clientX; thy = e.clientY;
       const lab = e.target.closest && e.target.closest('[data-cursor]');
-      const onMedia = lab && (lab.classList.contains('wp') ? e.target.closest('.wp-media') : true);
+      const onMedia = lab && (lab.classList.contains('pc-front') ? !e.target.closest('a:not(.wp-media),button')
+        : lab.classList.contains('wp') ? e.target.closest('.wp-media') : true);
       cur.classList.toggle('label', !!onMedia);
       if (onMedia) curLab.textContent = lab.dataset.cursor;
       cur.classList.toggle('link', !onMedia && !!(e.target.closest && e.target.closest('a,button,input,.gi')));
@@ -307,17 +419,31 @@
         const n = Math.round(s.progress * 1.15 * mfWords.length);
         mfWords.forEach((w, i) => w.classList.toggle('on', i < n));
       } });
-      // work runs sideways
+      // the work deck: scrolling turns the front card over and away, the next one steps forward
+      if (deckPin && pcs.length > 1) {
+        setPc(0);
+        deckST = ST.create({ trigger: deckPin, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.85 * (pcs.length - 1)),
+          invalidateOnRefresh: true, anticipatePin: 1, onUpdate: st => setPc(Math.min(pcs.length - 1, Math.floor(st.progress * (pcs.length - 1) + 0.5))) });
+      }
+      // experience runs sideways, a chapter per screen, the year rolling underneath
       const dist = () => track.scrollWidth - innerWidth;
-      G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: work, pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: () => { tiltPanels(); playIfNear(); } } });
+      G.to(track, { x: () => -dist(), ease: 'none', onUpdate: () => { tiltPanels(); playIfNear(); xpUpdate(); }, scrollTrigger: { trigger: xpPin, pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: st => { xBar && xBar.style.setProperty('--p', st.progress.toFixed(3)); } } });
       // gallery ring turns with the scroll
       ST.create({ trigger: '.gallery', start: 'top bottom', end: 'bottom top', onUpdate: s => { ringScroll = s.progress; drawRing(); } });
       G.fromTo('.ring-wrap', { scale: 0.7 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'top top', scrub: 0.6 } });
       // the stack turns as you read it
       ST.create({ trigger: '.stackx', start: 'top center', end: 'bottom center', onUpdate: s => { iso.style.transform = `rotateX(${58 - s.progress * 8}deg) rotateZ(${-40 + s.progress * 26}deg)`; } });
+      // the credentials deal themselves out of one stack
+      $$('.deck .card').forEach((c, i, all) => {
+        const d = i - (all.length - 1) / 2;
+        G.fromTo(c, { xPercent: -d * 104, yPercent: 14 + Math.abs(d) * 6, rotation: d * -6, rotationX: 24, z: -Math.abs(d) * 80 - 40 },
+          { xPercent: 0, yPercent: 0, rotation: 0, rotationX: 0, z: 0, ease: 'none', scrollTrigger: { trigger: '.deck', start: 'top 92%', end: 'center 58%', scrub: 0.8 } });
+      });
+      // the portrait settles as you read
+      G.fromTo('.ap-frame img', { scale: 1.22, yPercent: -4 }, { scale: 1, yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.about-grid', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       // contact title rises out of the ring
       G.fromTo('.contact-title', { scale: 0.86 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'center center', scrub: 0.6 } });
-      return () => { track.style.transform = ''; };
+      return () => { track.style.transform = ''; resetDeck(); pcVid(); };
     });
   };
 

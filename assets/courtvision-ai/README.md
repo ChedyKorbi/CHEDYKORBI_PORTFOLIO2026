@@ -180,6 +180,12 @@ All numbers come from the project's generated results page (`results/README.md`)
 | `screenshots/label_01…09_*.jpg` | **The labelling tools I built and used:** shots, shot confirmation grid, possessions, team labels, foot points, ball clicks, jersey numbers |
 | `screenshots/data_01…08_*.jpg` | Data: detection samples, Roboflow-corrected labels, team crops, jersey crops, court keypoints, ball examples, mined hard negatives, shot confirmation |
 | `screenshots/pipeline_*.jpg` | Pipeline outputs: ellipses + radar, boxes, SAM2 highlight, radar frame, shot chart, player cards |
+| `screenshots/runs/run_<game>_<style>.jpg` | **Pipeline runs on 13 games**, the same live-play moment in all three render styles: `ellipses` (team-coloured rings, names, speed), `boxes` (detection and tracking boxes with IDs), `player_colours` (one SAM2 colour mask per player). Each frame includes the top-down radar with movement trails and the possession / passes bar |
+| `screenshots/runs/video_only/frame_*.jpg` | The same 39 frames cropped to the broadcast view only (1280×720), with no radar: good for hero images and thumbnails |
+| `screenshots/uploads/upload_*.jpg` | **Runs on videos uploaded through the app** (MIL vs DET, BKN @ BOS, OKC @ CLE): the job output in each available style |
+| `screenshots/cv_upload_and_clips/` | The CV workflow in the app: film room upload form (video, home / away teams and kit colours), the list of processed jobs, and clip pages section by section (video + radar, timeline, stats panels, LLM AI coach, scouting leaders in the film) |
+| `screenshots/ui_platform/` | The rest of the platform, section by section: dashboard overview, game predictions (Elo win probabilities), **game preview** (upcoming game, win probability, scouting) and **game recap** (result, analysis, highlights), nightly digest of recaps, games, teams list and team page (rating history, roster), stat leaders, standings, model cards |
+| `screenshots/site/` | The public marketing site: home (3D court animation), platform (stage-by-stage pipeline), technology (stack, metrics, API), solutions and company intros |
 
 ### Charts
 
