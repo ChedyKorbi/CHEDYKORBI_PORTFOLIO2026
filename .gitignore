@@ -1,2 +1,8 @@
 .taste-skill/
 cv/*.pdf
+applications/
+
+# portfolio video (Remotion)
+video/node_modules/
+video/public/
+video/out/

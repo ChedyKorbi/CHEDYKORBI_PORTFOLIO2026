@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chedy Korbi - CV Ingénieur IA/ML</title>
+<meta name="author" content="Chedy Korbi">
+<meta name="keywords" content="Machine Learning, Deep Learning, Computer Vision, LLM, RAG, MLOps, PyTorch, Stage 2027">
+<!-- Source of the CV. Build the PDF with: node cv/build.mjs  (prints with local Chrome, two A4 pages) -->
+<style>
+  /* Latin Modern: the LaTeX typeface, loaded from cv/fonts (OTF from CTAN) */
+  @font-face { font-family: "LM Roman"; src: url(fonts/lmroman10-regular.otf); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "LM Roman"; src: url(fonts/lmroman10-italic.otf); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "LM Roman"; src: url(fonts/lmroman10-bold.otf); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "LM Roman"; src: url(fonts/lmroman10-bolditalic.otf); font-weight: 700; font-style: italic; }
+  @font-face { font-family: "LM Roman Caps"; src: url(fonts/lmromancaps10-regular.otf); }
+
+  @page { size: A4; margin: 10mm 12mm 9mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "LM Roman", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+    font-size: 9.8pt; line-height: 1.18; color: #000;
+    font-variant-ligatures: none; font-kerning: normal; /* no ligatures: ATS reads "fi", "fl" as letters */
+  }
+  a { color: inherit; text-decoration: none; }
+  b, strong { font-weight: 700; }
+
+  header { text-align: center; margin-bottom: 4pt; }
+  h1 { font-family: "LM Roman Caps", "LM Roman", serif; font-weight: 400; font-size: 24pt; line-height: 1; letter-spacing: .01em; }
+  .title { font-size: 10.4pt; margin-top: 3pt; }
+  .contact { margin-top: 2pt; font-size: 9.2pt; }
+  .contact span + span::before { content: "|"; margin: 0 5pt; }
+  .seek { margin-top: 1.5pt; font-size: 9.2pt; font-style: italic; }
+
+  h2 {
+    font-family: "LM Roman Caps", "LM Roman", serif; font-weight: 400;
+    font-size: 11.6pt; letter-spacing: .02em;
+    border-bottom: .6pt solid #000; padding-bottom: .5pt; margin: 7pt 0 3pt; break-after: avoid;
+  }
+  .summary { text-align: justify; hyphens: none; }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .row .r { white-space: nowrap; font-size: 9.2pt; }
+  .entry { margin-bottom: 4pt; break-inside: avoid; }
+  .entry .tools { display: block; margin-top: .5pt; }
+  .org { font-weight: 700; }
+  .role { font-style: italic; }
+  .sub { font-style: italic; font-size: 9.2pt; }
+  .tools { font-style: italic; font-size: 9pt; }
+  .link { font-size: 9pt; font-style: italic; }
+
+  ul { margin: 1pt 0 0 12pt; }
+  li { margin-bottom: .3pt; padding-left: 1pt; }
+  li::marker { font-size: .8em; }
+  .client { font-weight: 700; }
+
+  .skills { display: grid; grid-template-columns: max-content 1fr; column-gap: 8pt; row-gap: 1pt; }
+  .skills dt { font-weight: 700; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14pt; }
+  .tight li { margin-bottom: .6pt; }
+  .tight { margin-bottom: 0; } .tight li:last-child { margin-bottom: 0; }
+  html, body { height: auto; }
+  .nw { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Chedy Korbi</h1>
+  <p class="title">Élève ingénieur IA/ML · Vision par ordinateur · LLM &amp; RAG · MLOps</p>
+  <p class="contact">
+    <span>Tunis, Tunisie</span>
+    <span>+216 58 239 045</span>
+    <span><a href="mailto:chedykorbi2021@gmail.com">chedykorbi2021@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/chedy-korbi-2463a9250/">linkedin.com/in/chedy-korbi-2463a9250</a></span>
+  </p>
+  <p class="contact">
+    <span><a href="https://chedykorbi-portfolio.vercel.app">Portfolio : chedykorbi-portfolio.vercel.app</a></span>
+    <span><a href="https://github.com/ChedyKorbi">github.com/ChedyKorbi</a></span>
+  </p>
+  <p class="seek">Recherche un stage ingénieur IA/ML pour l'été 2027 (juin à septembre) · mobile en France et en Europe, ouvert au télétravail</p>
+</header>
+
+<h2>Profil</h2>
+<p class="summary">Élève ingénieur Big Data &amp; IA qui mène les modèles au-delà du notebook : données découpées sans fuite, évaluation
+face à une baseline, API testées. Trois stages en IA, des missions freelance en vision par ordinateur, <span class="nw">4<sup>e</sup> place</span> au parcours IA du
+Samsung Innovation Campus, et un socle embarqué et full-stack : mes modèles tournent dans des produits utilisés.</p>
+
+<h2>Formation</h2>
+<div class="entry">
+  <div class="row"><span><span class="org">Polytech International</span> · <span class="role">Diplôme d'ingénieur, Big Data &amp; Intelligence Artificielle</span></span><span class="r">sept. 2025 – juin 2028 (prévu)</span></div>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="org">ISET Charguia</span> · <span class="role">Licence, Systèmes embarqués &amp; développement mobile</span></span><span class="r">2022 – 2025</span></div>
+  <p class="sub">Moyenne 16,78/20 · modules clés : systèmes IoT, C/C++ embarqué, développement Android, réseaux</p>
+</div>
+
+<h2>Expérience professionnelle</h2>
+
+<div class="entry">
+  <div class="row"><span><span class="org">SPIRAW by Food4Future</span> · <span class="role">Stagiaire ingénieur IA &amp; mobile</span></span><span class="r">juil. 2026 – août 2026 · Tunis</span></div>
+  <ul>
+    <li>Estimation de la C-phycocyanine par l'image à la place d'un dosage destructif, pour un futur capteur optique : MobileNetV2 (PyTorch) sur
+      23 040 images auditées, <b>R² 0,87 sur des lots de production jamais vus</b> (0,96 sur le test), devant CatBoost et XGBoost ; explicabilité Grad-CAM et SHAP.</li>
+    <li>Refonte de l'assistant de l'app : routage d'intentions hybride (règles, correspondance floue, repli LLM) et garde-fous qui n'inventent
+      jamais de donnée capteur ni de prix ; précision du routage de <b>~75 % à ~100 %</b>.</li>
+    <li>App Flutter prête pour la production : backend authentifié à la place de l'accès MQTT direct, boutique Stripe.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">Freelance</span> · <span class="role">Ingénieur IA</span></span><span class="r">2025 – aujourd'hui · à distance</span></div>
+  <ul>
+    <li><span class="client">BurgerVision</span> (restauration rapide) : contrôle qualité par caméra, hors ligne et en temps réel, de chaque couche
+      face à la commande (RF-DETR, YOLOv8, D-FINE, ONNX). mAP50 sur cuisines inconnues <b>0,45 → 0,77</b> ;
+      <b>26/28 verdicts justes</b> sur vidéos inédites contre 21/28 pour le modèle du client, <b>aucune fausse validation</b>.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">Symatique Software</span> · <span class="role">Stage de fin d'études, IoT &amp; IA/ML</span></span><span class="r">janv. 2025 – juin 2025 · Tunis</span></div>
+  <ul>
+    <li>PawTracker : modèles scikit-learn calibrés par race et par âge qui signalent les risques de santé d'un animal,
+      données ESP32 transmises en temps réel via MQTT pour <b>50+ utilisateurs simultanés</b>.</li>
+    <li>Alertes livrées par une app Android pour les propriétaires, un portail vétérinaire Angular et un chatbot Rasa.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">Sagemcom Software &amp; Technologies (R&amp;D)</span> · <span class="role">Stagiaire développeur IA &amp; mobile</span></span><span class="r">juil. 2024 – août 2024 · Tunis</span></div>
+  <ul>
+    <li>EfficientNet entraîné, quantifié en TensorFlow Lite et intégré à l'app Android des équipes terrain : produits reconnus sur l'appareil, sans
+      appel réseau, identification <b>de 30 s à moins de 5 s</b>, <b>80 %</b> d'erreurs de saisie en moins.</li>
+  </ul>
+</div>
+
+<h2>Projets</h2>
+<div class="entry">
+  <div class="row"><span><span class="org"><a href="https://chedykorbi-portfolio.vercel.app/project-intelligent-report-generator-case-study.html">Intelligent Report Generator</a></span> · <span class="role">Projet final Samsung Innovation Campus, <b>95,5 %, <span class="nw">4<sup>e</sup> place</span></b></span></span><a class="r link" href="https://chedykorbi-portfolio.vercel.app/project-intelligent-report-generator-case-study.html">Étude de cas</a></div>
+  <p class="tools">TensorFlow, PyTorch, Hugging Face, EfficientNetB3, BiLSTM, BERT, SmolLM2, Qwen2.5, Flask, Streamlit</p>
+  <ul>
+    <li>Système multimodal qui transforme une photo de produit en rapport consommateur. Les embeddings EfficientNetB3 (1 536 dimensions),
+      comparés au catalogue par similarité cosinus, identifient la marque et le modèle (similarité 0,95 sur le téléphone de la démo).</li>
+    <li>Analyse des avis sur <b>5 011</b> produits et avis Kaggle fusionnés : sentiment par BiLSTM agrégé par marque, émotions par BERT,
+      SmolLM2-1.7B pour les trois points forts et les usages, résumés Qwen2.5 choisis par ROUGE parmi des brouillons BART et T5,
+      précalculés hors ligne pour un affichage instantané ; API Flask et app Streamlit.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org"><a href="https://chedykorbi-portfolio.vercel.app/project-aeris-case-study.html">AERIS</a></span> · <span class="role">Plateforme d'IA clinique, projet d'équipe universitaire, responsable ML et full-stack</span></span><a class="r link" href="https://chedykorbi-portfolio.vercel.app/project-aeris-case-study.html">Étude de cas</a></div>
+  <p class="tools">PyTorch, Hugging Face, LightGBM, LLM, FastAPI, Spring Boot, Next.js</p>
+  <ul>
+    <li>Audio Spectrogram Transformer à <b>AUROC 0,876 dans un hôpital externe jamais vu</b> pour les sons pulmonaires ; ensemble DenseNet-121 et Grad-CAM
+      pour les radios du thorax ; risque cardiaque calibré à <b>0,875 AUROC</b> (test verrouillé) ; alerte précoce de sepsis par LightGBM sur les constantes horaires.</li>
+    <li>Assistant LLM ancré dont les citations sont <b>vérifiées par le serveur</b> ; tests verrouillés ouverts une fois, un raccourci des
+      données détecté et supprimé, chaque résultat validé par un clinicien et tracé (120+ endpoints, 73 tests).</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org"><a href="https://chedykorbi-portfolio.vercel.app/project-finsight-case-study.html">FinSight AI</a></span> · <span class="role">Plateforme fintech, responsable IA/ML</span></span><a class="r link" href="https://chedykorbi-portfolio.vercel.app/project-finsight-case-study.html">Étude de cas</a></div>
+  <p class="tools">XGBoost, LightGBM, scikit-learn, SHAP, Optuna, statsmodels, FastAPI, LLM, PostgreSQL</p>
+  <ul>
+    <li>Fraude : LightGBM calibré (457 variables, seuil fixé par le coût) à <b>0,534 PR-AUC</b> sur 56 412 transactions de cartes jamais vues
+      contre 0,104 (meilleure baseline) ; anomalies par Isolation Forest à <b>Precision@50 0,92</b>.</li>
+    <li>Crédit à <b>0,700 ROC-AUC</b> sur 283 026 prêts Lending Club, au-dessus de la note du prêteur ; trésorerie par LightGBM quantile,
+      intervalles conformes P10–P90, <b><span class="nw">33 à 36 %</span> d'erreur en moins</b> que la baseline saisonnière.</li>
+    <li>Méthode à portes : variables à date, test ouvert une fois, SHAP ; le premier modèle de fraude, sous sa porte de +0,10, reste en shadow.
+      Copilote LLM qui retient tout chiffre non vérifié ; <b>519 tests</b>, 91,8 % de couverture.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org"><a href="https://chedykorbi-portfolio.vercel.app/project-courtvision-case-study.html">CourtVision</a></span> · <span class="role">Analyse vidéo de basket, projet universitaire</span></span><a class="r link" href="https://chedykorbi-portfolio.vercel.app/project-courtvision-case-study.html">Étude de cas</a></div>
+  <p class="tools">PyTorch, YOLO11, BoT-SORT, SAM 2, SmolVLM2, OpenCV, TensorRT, FastAPI, Next.js</p>
+  <ul>
+    <li>Vidéo NBA en entrée, joueurs suivis avec équipe, numéro et position en sortie. YOLO11m affiné sur 3 232 images (<b>rappel 0,972</b>) ;
+      BoT-SORT + ré-ID ResNet-18 entre les plans, <b>HOTA 0,602</b> contre 0,393 (ByteTrack).</li>
+    <li><b>398/420</b> joueurs dans la bonne équipe à l'aveugle (CIE-Lab + k-means) ; numéros lus sans entraînement par SmolVLM2 à
+      <b>99 % de précision</b> ; homographie RANSAC à <b>0,695 ft</b> d'erreur médiane.</li>
+    <li>6,6 h de matchs NBA (21 rencontres), 3 589 annotations manuelles ; tirs réussis ou ratés d'après le ballon (17/17 sur tirs détectés) ;
+      FastAPI, worker GPU TensorRT, app Next.js, rapport de coach par LLM.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org"><a href="https://github.com/ChedyKorbi/GroundedDocs">GroundedDocs</a></span> · <span class="role">RAG hybride vérifié pour documents d'entreprise</span></span><a class="r link" href="https://github.com/ChedyKorbi/GroundedDocs">GitHub</a></div>
+  <p class="tools">Python, FastAPI, Qdrant, LangChain, Pydantic, Next.js, Docker, GitHub Actions</p>
+  <ul>
+    <li>Ingestion PDF, Markdown, TXT et HTML, trois stratégies de découpage évaluées, dédoublonnage par embeddings ; recherche dense + BM25,
+      fusion RRF et reranking par cross-encoder : Recall@3 de <b>88,9 % à 100 %</b>.</li>
+    <li>Réponses ancrées et citées, chaque phrase vérifiée contre son passage : <b>96,3 % de fidélité</b> (48 questions de référence),
+      <b>88,2 % de citations exactes</b>, <b>100 % de refus corrects</b> sans hallucination.</li>
+    <li>Prête pour la production : clés d'API, quotas, latence, tokens et coûts suivis (p50/p95/p99), réindexation sans coupure par bascule d'alias,
+      portes qualité en CI, Docker Compose, tableau de bord Next.js, 113 tests.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org"><a href="https://github.com/ChedyKorbi/RACEDECK_F1_AI">RaceDeck F1</a></span> · <span class="role">Plateforme de décision avant course, ML &amp; MLOps</span></span><a class="r link" href="https://github.com/ChedyKorbi/RACEDECK_F1_AI">GitHub</a></div>
+  <p class="tools">FastF1, scikit-learn, statsmodels, MLflow, FastAPI, Streamlit, Docker</p>
+  <ul>
+    <li>FastF1 + OpenF1 corrigés du carburant et de l'évolution de la piste, feature store Parquet ; rythme prédit par Ridge à
+      <b>1,33 s d'erreur contre 11,31 s</b> (environ 9 fois mieux), validation course par course sur 11 courses.</li>
+    <li>Simulateur Monte-Carlo de 4 000 courses à <b>2,99 places d'erreur moyenne</b> ; stratégie pneus par programmation dynamique
+      (arrêts, voiture de sécurité) ; dépassements calibrés sur données réelles ; une raison écrite par choix.</li>
+    <li>Portes MLflow : un modèle n'est livré que s'il bat sa baseline (celui de dégradation des pneus, à égalité, ne l'a pas été) ;
+      FastAPI + Streamlit, Docker, GitHub Actions, 42 tests.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org"><a href="https://chedykorbi-portfolio.vercel.app/project-customer-segmentation-case-study.html">Customer Segmentation</a></span> · <span class="role">De l'analyse retail au déploiement</span></span><a class="r link" href="https://chedykorbi-portfolio.vercel.app/project-customer-segmentation-case-study.html">Étude de cas</a></div>
+  <p class="tools">Python, pandas, NumPy, scikit-learn, FastAPI, Streamlit, Docker</p>
+  <ul>
+    <li>Audit de <b>525 461</b> transactions brutes : 20,54 % d'identifiants client manquants et 6 865 doublons retirés ; variables RFM et panier,
+      plafonnement IQR, log et normalisation, validés par un contrôle qualité avant modélisation.</li>
+    <li>KMeans, DBSCAN, agglomératif et GMM comparés (silhouette, Davies–Bouldin, ARI bootstrap <b>environ 0,96</b>) ; k=4 retenu pour
+      l'action marketing plutôt que k=2 : 4 312 clients en <b>4 personas</b>.</li>
+    <li>API FastAPI explicable (/v1/predict et par lot) : persona, niveau de confiance, distances aux clusters, facteurs clés et plan de campagne ;
+      outil Streamlit pour le marketing ; Docker Compose à deux conteneurs.</li>
+  </ul>
+</div>
+
+<h2>Compétences</h2>
+<dl class="skills">
+  <dt>ML &amp; Deep Learning</dt><dd>PyTorch, TensorFlow / TF Lite, scikit-learn, XGBoost, LightGBM, CatBoost, SHAP, Grad-CAM, Optuna, séries temporelles</dd>
+  <dt>Vision par ordinateur</dt><dd>YOLO, RF-DETR, EfficientNet, SAM 2, OpenCV, suivi multi-objets, homographie, ONNX Runtime, TensorRT</dd>
+  <dt>LLM &amp; NLP</dt><dd>RAG, Hugging Face Transformers, BERT, LangChain, LangGraph, Qdrant, FAISS, reranking, évaluation de LLM</dd>
+  <dt>MLOps &amp; Data</dt><dd>Python, SQL, pandas, NumPy, FastAPI, Flask, Docker, MLflow, GitHub Actions, pytest, Playwright</dd>
+  <dt>Logiciel &amp; embarqué</dt><dd>Java / Spring Boot, TypeScript / Next.js, Angular, Flutter, Android (Kotlin), C/C++, ESP32, MQTT</dd>
+  <dt>Langues</dt><dd>arabe (maternelle), français (professionnel), anglais (professionnel)</dd>
+</dl>
+
+<h2>Distinctions &amp; certifications</h2>
+<ul class="tight">
+  <li><b>Samsung Innovation Campus, parcours IA :</b> programme de 10 semaines ; projet final (Intelligent Report Generator) noté 95,5 %, <b><span class="nw">4<sup>e</sup> place</span></b> de la promotion</li>
+  <li><b>AWS AI Practitioner</b> (Udacity, bourse AWS) : LLM, RAG, IA agentique · <b>IT Specialist : Big Data</b> (Certiport, Pearson)</li>
+  <li><b>Machine Learning Specialization</b> (Stanford, DeepLearning.AI, Andrew Ng), en cours</li>
+</ul>
+
+</body>
+</html>
