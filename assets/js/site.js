@@ -75,10 +75,10 @@
   const mfWords = $$('.mf-text .w');
 
   /* ---------- reveals ---------- */
-  const revealSel = ['.hero-meta', '.hero-foot', '.mf-nums', '.work-intro p', '.work-side p', '.work-count', '.xp-sum', '.sx-head p', '.gal-head p', '.search-panel > p', '.ask', '.more-head p', '.more-list li', '.xp-head p', '.xp-gt', '.xrow', '.creds-head p', '.creds-next', '.mt-lead', '.lit-lead', '.lit-list li', '.lit-foot', '.about-lead', '.about-text > p:not(.about-lead)', '.facts', '.about-portrait figcaption', '.stack', '.contact .kicker', '.mail', '.contact-foot', '.foot-row'];
+  const revealSel = ['.hero-lede', '.hero-acts', '.about-nums', '.stackx .hero-stack', '.work-head p', '.wk-text > *', '.xp-sum', '.sx-head p', '.gal-head p', '.search-panel > p', '.ask', '.more-head p', '.more-list li', '.xp-head p', '.xp-gt', '.xrow', '.creds-head p', '.creds-next', '.ap-head p', '.ap-steps li', '.ap-traits li', '.ap-lit', '.about-lead', '.about-text > p:not(.about-lead)', '.facts', '.stack', '.contact .kicker', '.mail', '.contact-foot', '.foot-row'];
   const reveals = $$(revealSel.join(','));
   reveals.forEach(el => el.classList.add('reveal'));
-  $$('.ap-frame').forEach(el => el.classList.add('clip'));
+  $$('.hp-frame').forEach(el => el.classList.add('clip'));
   const io = new IntersectionObserver(es => {
     let n = 0;
     es.forEach(e => {
@@ -139,89 +139,21 @@
   const progress = $('.progress i');
   let lastY = scrollY, hudCur = -1;
 
-  /* ---------- work: a deck of cinematic cards; the front one flips away to reveal the next ---------- */
-  const deckPin = $('.deck-pin'), pdeck = $('.pdeck'), pcs = $$('.pc'), deckBtns = $$('.deck-nav button'), dcCur = $('.dc-cur');
-  let pcCur = -1, deckVis = false, deckST = null;
-  const pcVid = () => pcs.forEach((c, i) => {
-    const v = $('video', c); if (!v) return;
-    const on = !reduce && (deckST ? deckVis && i === pcCur : c.dataset.near === '1');
-    if (on) { if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } } else if (!v.paused) v.pause();
-  });
-  const setPc = i => {
-    if (i === pcCur) return;
-    pcCur = i;
-    pcs.forEach((c, k) => {
-      const d = k - i;
-      c.style.setProperty('--d', Math.max(0, Math.min(d, 3)));
-      c.dataset.s = d < 0 ? 'gone' : d === 0 ? 'cur' : d < 3 ? 'behind' : 'deep';
-      c.style.zIndex = d < 0 ? 40 + d : 20 - d; // the card that just left flies over the deck
-      c.inert = d !== 0;
-      if (d !== 0) $('.pc-in', c).style.transform = '';
-    });
-    deckBtns.forEach((btn, k) => btn.setAttribute('aria-current', k === i));
-    if (dcCur) dcCur.textContent = String(i + 1).padStart(2, '0');
-    pcVid();
-  };
-  const resetDeck = () => {
-    deckST = null; pcCur = -1;
-    pcs.forEach(c => { c.inert = false; c.removeAttribute('data-s'); c.style.removeProperty('--d'); c.style.zIndex = ''; $('.pc-in', c).style.transform = ''; });
-  };
-  deckBtns.forEach((btn, k) => btn.addEventListener('click', () => {
-    if (deckST) {
-      const y = deckST.start + (deckST.end - deckST.start) * k / (pcs.length - 1) + 2;
-      lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
-    } else pcs[k].scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }));
-  if (pdeck && fine && !reduce) {
-    pdeck.addEventListener('pointermove', e => {
-      if (!deckST || pcCur < 0) return;
-      const r = pdeck.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      $('.pc-in', pcs[pcCur]).style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
-    });
-    pdeck.addEventListener('pointerleave', () => { if (pcCur >= 0) $('.pc-in', pcs[pcCur]).style.transform = ''; });
-  }
-  const pcObs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.target === deckPin) deckVis = e.isIntersecting; else e.target.dataset.near = e.isIntersecting ? '1' : '';
-    pcVid();
-  }), { threshold: 0.2 });
-  if (deckPin) pcObs.observe(deckPin);
-  pcs.forEach(c => pcObs.observe(c));
-  // the whole front of a card opens its case study, not just the title and links
-  pcs.forEach(c => {
-    const front = $('.pc-front', c), href = $('h3 a', c)?.getAttribute('href');
-    if (!front || !href) return;
-    front.addEventListener('click', e => {
+  /* ---------- work: a grid of cards; the whole card opens its case study, the loop plays while it is in view ---------- */
+  const wks = $$('.wk');
+  wks.forEach(c => {
+    const href = $('h3 a', c)?.getAttribute('href');
+    if (!href) return;
+    c.addEventListener('click', e => {
       if (e.target.closest('a,button') || String(getSelection())) return;
       e.metaKey || e.ctrlKey ? window.open(href, '_blank') : (location.href = href);
     });
   });
-  // a click on a card peeking out behind the front one brings it forward
-  pdeck && pdeck.addEventListener('click', e => {
-    if (!deckST || e.target !== pdeck || pcCur >= pcs.length - 1) return;
-    const next = pcs[pcCur + 1].getBoundingClientRect(), front = pcs[pcCur].getBoundingClientRect();
-    if (e.clientY < front.top && e.clientY >= next.top - 60) deckBtns[pcCur + 1]?.click();
-  });
-
-  /* ---------- method: one pinned stage, four steps; the field turns into a new shape for each ---------- */
-  const mtPanels = $$('.mt-panel'), mtMarks = $$('.mt-mark'), mtRail = $$('.mt-rail li');
-  let mtCur = -1;
-  const setMt = i => {
-    if (i === mtCur) return;
-    mtCur = i;
-    mtPanels.forEach((el, k) => el.classList.toggle('on', k === i)); // all four stay readable to screen readers
-    mtRail.forEach((el, k) => el.classList.toggle('on', k <= i));
-  };
-  const mtUpdate = vh => {
-    if (!mtMarks.length || !motion) return;
-    const line = vh * 0.72; // the text turns over while the shape is mid-morph
-    let i = 0;
-    mtMarks.forEach((m, k) => {
-      const r = m.getBoundingClientRect();
-      if (r.top <= line) i = k;
-      if (mtRail[k]) mtRail[k].style.setProperty('--p', clamp((line - r.top) / r.height).toFixed(3));
-    });
-    setMt(i);
-  };
+  const wkObs = new IntersectionObserver(es => es.forEach(e => {
+    const v = $('video', e.target); if (!v) return;
+    if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else if (!v.paused) v.pause();
+  }), { threshold: 0.25 });
+  wks.forEach(c => wkObs.observe(c));
 
   /* ---------- experience: a horizontal run of chapters ---------- */
   const xpPin = $('.xp-pin'), track = $('.xp-track'), panels = $$('.xp .wp');
@@ -364,6 +296,8 @@
     li.addEventListener('pointerenter', () => { if (!fine) return; hovImg.src = li.dataset.img; hov.classList.add('on'); });
     li.addEventListener('pointerleave', () => hov.classList.remove('on'));
   });
+  // load the previews before the first hover, so a picture never arrives late
+  if (fine) addEventListener('load', () => setTimeout(() => $$('.more-list li').forEach(li => { new Image().src = li.dataset.img; }), 1500), { once: true });
 
   /* ---------- cursor, magnet, tilt ---------- */
   const cur = $('.cursor'), curDot = cur && $('i', cur), curLab = cur && $('span', cur);
@@ -374,7 +308,7 @@
       tcx = e.clientX; tcy = e.clientY; thx = e.clientX; thy = e.clientY;
       const lab = e.target.closest && e.target.closest('[data-cursor]');
       const onMedia = lab && (lab.classList.contains('pc-front') ? !e.target.closest('a:not(.wp-media),button')
-        : lab.classList.contains('wp') ? e.target.closest('.wp-media') : true);
+        : (lab.classList.contains('wp') || lab.classList.contains('wk')) ? e.target.closest('.wp-media') : true);
       cur.classList.toggle('label', !!onMedia);
       if (onMedia) curLab.textContent = lab.dataset.cursor;
       cur.classList.toggle('link', !onMedia && !!(e.target.closest && e.target.closest('a,button,input,.gi')));
@@ -431,21 +365,21 @@
     if (!motion) return;
     const mm = G.matchMedia();
     mm.add('(min-width: 761px)', () => {
-      // hero name lifts apart as you leave
-      $$('.hn-line').forEach((l, i) => G.to(l, { xPercent: i ? 14 : -14, yPercent: -40, opacity: 0.15, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } }));
-      G.to('.hero-top', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: 0.6 } });
-      // manifesto words light up
-      ST.create({ trigger: '.manifesto', start: 'top top', end: 'bottom bottom', onUpdate: s => {
-        const n = Math.round(s.progress * 1.15 * mfWords.length);
-        mfWords.forEach((w, i) => w.classList.toggle('on', i < n));
-      } });
-      // the work deck: scrolling turns the front card over and away, the next one steps forward
-      if (deckPin && pcs.length > 1) {
-        setPc(0);
-        deckST = ST.create({ trigger: deckPin, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.85 * (pcs.length - 1)),
-          invalidateOnRefresh: true, anticipatePin: 1, onUpdate: st => setPc(Math.min(pcs.length - 1, Math.floor(st.progress * (pcs.length - 1) + 0.5))) });
-      }
+      // leaving the hero: the copy drifts up and fades, the portrait slides slower than the page
+      G.to('.hero-copy', { y: -90, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '70% top', scrub: 0.6 } });
+      G.to('.hero-portrait', { y: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+      G.fromTo('.hp-frame img', { scale: 1.06 }, { scale: 1.16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+      // projects: each frame opens from a narrow window as it rises, the picture inside drifts slower than the page,
+      // and the right-hand column floats a little against the left
+      $$('.wk').forEach(c => {
+        const m = $('.wp-media', c), pic = $('.wp-media > video, .wp-media > img:first-child', c);
+        G.fromTo(m, { clipPath: 'inset(16% 12% 16% 12% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none',
+          scrollTrigger: { trigger: c, start: 'top 98%', end: 'top 40%', scrub: 0.9 } });
+        pic && G.fromTo(pic, { yPercent: -7, scale: 1.28 }, { yPercent: 7, scale: 1.1, ease: 'none',
+          scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: 0.9 } });
+      });
+      $$('.wk-float').forEach(c => G.fromTo(c, { y: 90 }, { y: -90, ease: 'none',
+        scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
       // experience runs sideways, a chapter per screen, the year rolling underneath
       const dist = () => track.scrollWidth - innerWidth;
       G.to(track, { x: () => -dist(), ease: 'none', onUpdate: () => { tiltPanels(); playIfNear(); xpUpdate(); }, scrollTrigger: { trigger: xpPin, pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: st => { xBar && xBar.style.setProperty('--p', st.progress.toFixed(3)); } } });
@@ -455,16 +389,16 @@
       // the stack turns as you read it
       ST.create({ trigger: '.stackx', start: 'top center', end: 'bottom center', onUpdate: s => { iso.style.transform = `rotateX(${58 - s.progress * 8}deg) rotateZ(${-40 + s.progress * 26}deg)`; } });
       // the credentials deal themselves out of one stack
+      const deckCols = () => getComputedStyle($('.deck')).gridTemplateColumns.split(' ').length;
       $$('.deck .card').forEach((c, i, all) => {
-        const d = i - (all.length - 1) / 2;
+        const k = deckCols(), row = Math.floor(i / k), inRow = Math.min(k, all.length - row * k);
+        const d = (i % k) - (inRow - 1) / 2;
         G.fromTo(c, { xPercent: -d * 104, yPercent: 14 + Math.abs(d) * 6, rotation: d * -6, rotationX: 24, z: -Math.abs(d) * 80 - 40 },
           { xPercent: 0, yPercent: 0, rotation: 0, rotationX: 0, z: 0, ease: 'none', scrollTrigger: { trigger: '.deck', start: 'top 92%', end: 'center 58%', scrub: 0.8 } });
       });
-      // the portrait settles as you read
-      G.fromTo('.ap-frame img', { scale: 1.22, yPercent: -4 }, { scale: 1, yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.about-grid', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       // contact title rises out of the ring
       G.fromTo('.contact-title', { scale: 0.86 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'center center', scrub: 0.6 } });
-      return () => { track.style.transform = ''; resetDeck(); pcVid(); };
+      return () => { track.style.transform = ''; };
     });
   };
 
@@ -488,7 +422,6 @@
     caps.forEach((c, k) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = k; } });
     if (best >= 0) setCap(best);
     if (!desk.matches || !motion) playIfNear();
-    mtUpdate(vh);
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
   addEventListener('scroll', onScroll, { passive: true });
