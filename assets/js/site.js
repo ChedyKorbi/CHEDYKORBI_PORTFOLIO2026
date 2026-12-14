@@ -75,7 +75,7 @@
   const mfWords = $$('.mf-text .w');
 
   /* ---------- reveals ---------- */
-  const revealSel = ['.hero-meta', '.hero-foot', '.mf-nums', '.work-intro p', '.work-side p', '.work-count', '.xp-sum', '.sx-head p', '.gal-head p', '.search-panel > p', '.ask', '.more-head p', '.more-list li', '.xp-head p', '.xp-gt', '.xrow', '.creds-head p', '.creds-next', '.about-lead', '.about-text > p:not(.about-lead)', '.facts', '.about-portrait figcaption', '.stack', '.contact .kicker', '.mail', '.contact-foot', '.foot-row'];
+  const revealSel = ['.hero-meta', '.hero-foot', '.mf-nums', '.work-intro p', '.work-side p', '.work-count', '.xp-sum', '.sx-head p', '.gal-head p', '.search-panel > p', '.ask', '.more-head p', '.more-list li', '.xp-head p', '.xp-gt', '.xrow', '.creds-head p', '.creds-next', '.mt-lead', '.lit-lead', '.lit-list li', '.lit-foot', '.about-lead', '.about-text > p:not(.about-lead)', '.facts', '.about-portrait figcaption', '.stack', '.contact .kicker', '.mail', '.contact-foot', '.foot-row'];
   const reveals = $$(revealSel.join(','));
   reveals.forEach(el => el.classList.add('reveal'));
   $$('.ap-frame').forEach(el => el.classList.add('clip'));
@@ -201,6 +201,27 @@
     const next = pcs[pcCur + 1].getBoundingClientRect(), front = pcs[pcCur].getBoundingClientRect();
     if (e.clientY < front.top && e.clientY >= next.top - 60) deckBtns[pcCur + 1]?.click();
   });
+
+  /* ---------- method: one pinned stage, four steps; the field turns into a new shape for each ---------- */
+  const mtPanels = $$('.mt-panel'), mtMarks = $$('.mt-mark'), mtRail = $$('.mt-rail li');
+  let mtCur = -1;
+  const setMt = i => {
+    if (i === mtCur) return;
+    mtCur = i;
+    mtPanels.forEach((el, k) => el.classList.toggle('on', k === i)); // all four stay readable to screen readers
+    mtRail.forEach((el, k) => el.classList.toggle('on', k <= i));
+  };
+  const mtUpdate = vh => {
+    if (!mtMarks.length || !motion) return;
+    const line = vh * 0.72; // the text turns over while the shape is mid-morph
+    let i = 0;
+    mtMarks.forEach((m, k) => {
+      const r = m.getBoundingClientRect();
+      if (r.top <= line) i = k;
+      if (mtRail[k]) mtRail[k].style.setProperty('--p', clamp((line - r.top) / r.height).toFixed(3));
+    });
+    setMt(i);
+  };
 
   /* ---------- experience: a horizontal run of chapters ---------- */
   const xpPin = $('.xp-pin'), track = $('.xp-track'), panels = $$('.xp .wp');
@@ -467,6 +488,7 @@
     caps.forEach((c, k) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = k; } });
     if (best >= 0) setCap(best);
     if (!desk.matches || !motion) playIfNear();
+    mtUpdate(vh);
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
   addEventListener('scroll', onScroll, { passive: true });

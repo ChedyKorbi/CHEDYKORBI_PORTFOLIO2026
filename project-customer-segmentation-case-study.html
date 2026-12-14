@@ -90,6 +90,19 @@ footer{padding:36px 0 56px;font-family:var(--mono);font-size:.62rem;letter-spaci
   </div>
 <ul class="stack" aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/python.svg);mask-image:url(assets/logos/python.svg)" aria-hidden="true"></i>Python</li><li><i style="-webkit-mask-image:url(assets/logos/numpy.svg);mask-image:url(assets/logos/numpy.svg)" aria-hidden="true"></i>NumPy</li><li><i style="-webkit-mask-image:url(assets/logos/jupyter.svg);mask-image:url(assets/logos/jupyter.svg)" aria-hidden="true"></i>Jupyter</li><li><i style="-webkit-mask-image:url(assets/logos/streamlit.svg);mask-image:url(assets/logos/streamlit.svg)" aria-hidden="true"></i>Streamlit</li><li><i style="-webkit-mask-image:url(assets/logos/fastapi.svg);mask-image:url(assets/logos/fastapi.svg)" aria-hidden="true"></i>FastAPI</li><li><i style="-webkit-mask-image:url(assets/logos/docker.svg);mask-image:url(assets/logos/docker.svg)" aria-hidden="true"></i>Docker</li></ul></header>
 
+<section class="wrap cs-brief" aria-label="Domain first">
+  <div class="cs-brief-in">
+    <p class="cs-brief-k">Domain first <span>What I learned about the field before building</span></p>
+    <dl class="cs-brief-grid">
+      <div><dt>The field</dt><dd>Online retail marketing: teams who need to act on 525,461 raw transactions.</dd></div>
+      <div><dt>The pain</dt><dd>The logs had no validated customer segments, no personas tied to marketing actions and no scoring tool for daily use.</dd></div>
+      <div><dt>What it had to do</dt><dd>Segments that pass multi-metric and bootstrap stability checks, stay actionable for marketers (k=4 kept over the silhouette-best k=2), and come with explanations they trust.</dd></div>
+      <div><dt>What I built</dt><dd>A cleaned RFM pipeline, a k=4 KMeans model with 4 personas, an explainable FastAPI scoring service and a Streamlit dashboard, in Docker.</dd></div>
+    </dl>
+  </div>
+</section>
+
+
 <section class="wrap sec reveal" id="problem">
   <div class="tag">Business Objective</div>
   <h2 class="h2">From raw logs to actionable segments</h2>

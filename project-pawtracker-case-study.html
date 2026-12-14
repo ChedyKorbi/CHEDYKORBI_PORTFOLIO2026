@@ -156,6 +156,19 @@ footer{padding:44px 0 60px;color:var(--cd);font-family:var(--mono);font-size:.62
   </div>
 <ul class="stack" aria-label="Tools and stack"><li><i style="-webkit-mask-image:url(assets/logos/espressif.svg);mask-image:url(assets/logos/espressif.svg)" aria-hidden="true"></i>ESP32</li><li><i style="-webkit-mask-image:url(assets/logos/mqtt.svg);mask-image:url(assets/logos/mqtt.svg)" aria-hidden="true"></i>MQTT</li><li><i style="-webkit-mask-image:url(assets/logos/openjdk.svg);mask-image:url(assets/logos/openjdk.svg)" aria-hidden="true"></i>Java</li><li><i style="-webkit-mask-image:url(assets/logos/springboot.svg);mask-image:url(assets/logos/springboot.svg)" aria-hidden="true"></i>Spring Boot</li><li><i style="-webkit-mask-image:url(assets/logos/mysql.svg);mask-image:url(assets/logos/mysql.svg)" aria-hidden="true"></i>MySQL</li><li><i style="-webkit-mask-image:url(assets/logos/angular.svg);mask-image:url(assets/logos/angular.svg)" aria-hidden="true"></i>Angular</li><li><i style="-webkit-mask-image:url(assets/logos/android.svg);mask-image:url(assets/logos/android.svg)" aria-hidden="true"></i>Android</li></ul></header>
 
+<section class="wrap cs-brief" aria-label="Domain first">
+  <div class="cs-brief-in">
+    <p class="cs-brief-k">Domain first <span>What I learned about the field before building</span></p>
+    <dl class="cs-brief-grid">
+      <div><dt>The field</dt><dd>Pet health monitoring, for owners who need alerts and location, and vets who need trends and patient records.</dd></div>
+      <div><dt>The pain</dt><dd>Owners and vets usually reacted only after visible symptoms. Consumer trackers offered GPS but no health reading across several signals.</dd></div>
+      <div><dt>What it had to do</dt><dd>Work on low-power wearables with noisy sensors and unstable connectivity, give interpretable scores instead of black-box outputs, and keep false alarms down.</dd></div>
+      <div><dt>What I built</dt><dd>An ESP32 wearable streaming over MQTT to risk models calibrated by breed and age, feeding an Android owner app and the VetLink vet portal.</dd></div>
+    </dl>
+  </div>
+</section>
+
+
 <section class="sec wrap reveal" id="context">
   <div class="head">Background</div>
   <h2 class="h2">Problem Identified</h2>
