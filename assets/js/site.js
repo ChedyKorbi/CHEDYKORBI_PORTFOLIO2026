@@ -299,6 +299,62 @@
   // load the previews before the first hover, so a picture never arrives late
   if (fine) addEventListener('load', () => setTimeout(() => $$('.more-list li').forEach(li => { new Image().src = li.dataset.img; }), 1500), { once: true });
 
+  /* ---------- posters: a shelf of spines, one of them open. Only transform and clip-path move ---------- */
+  const shelf = $('.shelf'), shs = $$('.sh'), SH_GAP = 6, SH_CAP = 54; // SH_CAP: room for the line under the open poster
+  let shCur = 3, shDealt = reduce;
+  const drawShelf = () => {
+    const W = shelf.clientWidth, n = shs.length, row = desk.matches;
+    let pw = W, s = 52;
+    if (row) {
+      pw = Math.min(clamp(innerHeight * 0.68, 400, 900) * 0.8, W - (n - 1) * (40 + SH_GAP));
+      s = (W - pw - (n - 1) * SH_GAP) / (n - 1);
+    }
+    const ph = pw * 1.25;
+    shelf.style.setProperty('--pw', `${pw}px`);
+    shelf.style.setProperty('--ph', `${ph}px`);
+    shelf.style.setProperty('--s', `${s}px`);
+    shelf.style.height = `${ph + SH_CAP + (row ? 0 : (n - 1) * (s + SH_GAP))}px`;
+    let at = 0;
+    shs.forEach((li, i) => {
+      const open = shDealt && i === shCur, pos = shDealt ? at : i * 3; // before the deal they sit in one stack
+      li.style.setProperty('--x', row ? `${pos}px` : '0px');
+      li.style.setProperty('--y', row ? '0px' : `${pos}px`);
+      li.style.setProperty('--cut', open ? '0px' : `${(row ? pw : ph) - s}px`);
+      li.classList.toggle('open', open);
+      const b = $('.sh-card', li);
+      b.setAttribute('aria-expanded', open);
+      if (open) b.dataset.cursor = 'View'; else delete b.dataset.cursor;
+      at += (open ? (row ? pw : ph + SH_CAP) : s) + SH_GAP;
+    });
+  };
+  const snapShelf = () => { shelf.classList.add('snap'); drawShelf(); void shelf.offsetWidth; shelf.classList.remove('snap'); };
+  const openSh = i => { if (i !== shCur && shDealt) { shCur = i; drawShelf(); } };
+  if (shelf) {
+    shelf.classList.add('on'); snapShelf();
+    shs.forEach((li, i) => {
+      const b = $('.sh-card', li);
+      let was = false;
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') openSh(i); });
+      b.addEventListener('pointerdown', () => { was = i === shCur; });
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) openSh(i); });
+      b.addEventListener('click', e => { // the first tap opens the spine, the next one shows the poster full size
+        if (e.detail && !was) return openSh(i);
+        openSh(i);
+        openLb(b.dataset.full, `<b>${$('b', b).textContent}</b> ${$('.sh-cap span', li).textContent}`, false);
+      });
+    });
+    if (!shDealt) {
+      const deal = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        deal.disconnect(); shDealt = true;
+        shs.forEach((li, i) => li.style.setProperty('--d', `${i * 0.035}s`));
+        drawShelf();
+        setTimeout(() => shs.forEach(li => li.style.removeProperty('--d')), 1500);
+      }, { rootMargin: '0px 0px -28% 0px' });
+      deal.observe(shelf);
+    }
+  }
+
   /* ---------- cursor, magnet, tilt ---------- */
   const cur = $('.cursor'), curDot = cur && $('i', cur), curLab = cur && $('span', cur);
   let cx = innerWidth / 2, cy = innerHeight / 2, tcx = cx, tcy = cy;
@@ -380,6 +436,9 @@
       });
       $$('.wk-float').forEach(c => G.fromTo(c, { y: 90 }, { y: -90, ease: 'none',
         scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+      // the spines rise at different speeds and level out into one shelf
+      shs.forEach((li, i) => G.fromTo(li, { y: 50 + ((i * 7) % 11) * 16 }, { y: 0, ease: 'none',
+        scrollTrigger: { trigger: '.shelf', start: 'top bottom', end: 'top 42%', scrub: 0.6 } }));
       // experience runs sideways, a chapter per screen, the year rolling underneath
       const dist = () => track.scrollWidth - innerWidth;
       G.to(track, { x: () => -dist(), ease: 'none', onUpdate: () => { tiltPanels(); playIfNear(); xpUpdate(); }, scrollTrigger: { trigger: xpPin, pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: st => { xBar && xBar.style.setProperty('--p', st.progress.toFixed(3)); } } });
@@ -426,7 +485,7 @@
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
   addEventListener('scroll', onScroll, { passive: true });
   let rz;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { doSplits(); layoutRing(); drawRing(); fitFoot(); motion && ST.refresh(); onScroll(); }, 150); });
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { doSplits(); layoutRing(); drawRing(); shelf && snapShelf(); fitFoot(); motion && ST.refresh(); onScroll(); }, 150); });
 
   const start = () => {
     doSplits(); layoutRing(); drawRing(); fitFoot(); build(); tick();
