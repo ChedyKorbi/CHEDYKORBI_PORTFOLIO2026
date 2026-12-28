@@ -15,7 +15,7 @@ const PROJECTS = [
     tags: 'clinical health audio transformer deep-learning multimodal rag nlp pytorch springboot python' },
   { name: 'FinSight AI', href: 'project-finsight-case-study.html', ev: '0.534 PR-AUC on fraud vs 0.104', main: 1,
     tags: 'fraud credit forecasting calibration tabular xgboost lightgbm explainability llm agents fastapi springboot python' },
-  { name: 'RaceDeck F1', href: 'project-racedeck-case-study.html', ev: '1.33 s pace error vs 11.31 s', main: 1,
+  { name: 'RaceDeck', href: 'project-racedeck-case-study.html', ev: '8 of 11 models passed', main: 1,
     tags: 'f1 sports simulation forecasting tabular mlops mlflow fastapi docker python' },
   { name: 'SENTINEL', href: 'project-sentinel-case-study.html', ev: 'safety rules at 20 Hz on the device', main: 0,
     tags: 'iot esp32 edge safety llm agents realtime fastapi cpp' },
