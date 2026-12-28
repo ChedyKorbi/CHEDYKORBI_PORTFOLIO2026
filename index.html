@@ -21,6 +21,8 @@
 <script src="assets/js/site.js" defer></script>
 <script type="module" src="assets/js/field.js"></script>
 <script type="module" src="assets/js/map3d.js"></script>
+<link rel="preload" href="assets/metal/name.bin" as="fetch" crossorigin/>
+<script type="module" src="assets/js/metal.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -83,7 +85,8 @@
 
 
   <!-- 01 HERO: who, what, the face, the proof -->
-  <section class="hero" aria-labelledby="hero-title" data-field="cloud" data-hud="Index">
+  <section class="hero" aria-labelledby="hero-title" data-field="landscape" data-hud="Index">
+    <canvas class="metal hero-metal" data-metal="name" data-box=".hero-name" data-zone=".hero" aria-hidden="true"></canvas>
     <div class="hero-grid">
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-name" aria-label="Chedy Korbi"><span class="hn-line" aria-hidden="true">Chedy</span><span class="hn-line" aria-hidden="true">Korbi</span></h1>
@@ -94,11 +97,22 @@
           <p class="cv-pill"><span>CV</span><a href="CV_ChedyKorbi_EN.pdf" download aria-label="Download the CV in English">EN</a><a href="CV_ChedyKorbi_FR.pdf" download aria-label="Télécharger le CV en français">FR</a></p>
         </div>
       </div>
-      <figure class="hero-portrait">
-        <div class="hp-frame"><img src="assets/chedy-portrait.jpg" width="432" height="432" fetchpriority="high" alt="Portrait of Chedy Korbi"/></div>
-      </figure>
     </div>
     <a class="scroll-cue" href="#work"><i></i>Scroll</a>
+  </section>
+
+  <!-- the material: one piece of metal, a new shape for every field -->
+  <section class="fluid" aria-label="AI is a fluid material" data-field="stars" data-hud="Material">
+    <div class="fluid-pin">
+      <canvas class="metal fluid-metal" data-metal="drop" data-zone=".fluid-pin" aria-hidden="true"></canvas>
+      <div class="fluid-copy">
+        <p class="fl" data-shape="drop">AI is a <em>fluid material.</em></p>
+        <p class="fl" data-shape="flask" data-tone="#7db9ff">The same models can serve <em>a lab,</em></p>
+        <p class="fl" data-shape="burger" data-tone="#ffb04a">The same models can serve <em>a kitchen,</em></p>
+        <p class="fl" data-shape="coins" data-tone="#e9c46a">The same models can serve <em>or a banking desk.</em></p>
+        <p class="fl" data-shape="drop" data-tone="#7db9ff">What changes is <em>the field.</em></p>
+      </div>
+    </div>
   </section>
 
   <!-- 02 SELECTED WORK: seven products, the first one large -->
@@ -108,7 +122,7 @@
       <p>Seven products, each built around a real user's problem, measured against a baseline and written up with what failed.</p>
     </div>
     <div class="wk-grid">
-      <article class="wk wk-wide" data-cursor="Open">
+      <article class="wk wk-wide" data-cursor="Open" style="--acc:#58d6b4" data-shape="lungs" data-tone="#58d6b4">
         <a class="wp-media" href="project-aeris-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/aeris/videos/aeris-ai-teaser-loop.mp4" poster="assets/aeris/videos/aeris-ai-teaser-loop-poster.jpg" muted loop playsinline preload="none"></video></a>
         <div class="wk-text">
           <p class="wp-no">01 — Clinical AI · team lead, research prototype</p>
@@ -119,7 +133,7 @@
           <p class="wp-acts"><a class="link" href="project-aeris-case-study.html">Case study</a></p>
         </div>
       </article>
-      <article class="wk wk-wide" data-cursor="Open">
+      <article class="wk wk-wide" data-cursor="Open" style="--acc:#ff9a45" data-shape="hoop" data-tone="#ff9a45">
         <a class="wp-media" href="project-courtvision-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/courtvision/loop.mp4" poster="assets/courtvision/loop-poster.jpg" muted loop playsinline preload="none"></video></a>
         <div class="wk-text">
           <p class="wp-no">02 — Computer vision · sports</p>
@@ -130,7 +144,7 @@
           <p class="wp-acts"><a class="link" href="project-courtvision-case-study.html">Case study</a></p>
         </div>
       </article>
-      <article class="wk wk-wide" data-cursor="Open">
+      <article class="wk wk-wide" data-cursor="Open" style="--acc:#ff3b30" data-shape="car" data-tone="#ff3b30">
         <a class="wp-media" href="project-racedeck-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/Racedeck/videos/racedeck-loop-small.mp4" poster="assets/Racedeck/videos/racedeck-loop-poster.jpg" muted loop playsinline preload="none"></video></a>
         <div class="wk-text">
           <p class="wp-no">03 — Machine learning · simulation · Formula 1</p>
@@ -141,7 +155,7 @@
           <p class="wp-acts"><a class="link" href="project-racedeck-case-study.html">Case study</a><a class="link" href="https://github.com/ChedyKorbi/RACEDECK_F1_AI" target="_blank" rel="noopener">GitHub ↗</a></p>
         </div>
       </article>
-      <article class="wk wk-pair" data-cursor="Open">
+      <article class="wk wk-pair" data-cursor="Open" style="--acc:#5fd38a" data-shape="pages" data-tone="#5fd38a">
         <a class="wp-media" href="project-groundeddocs-case-study.html" tabindex="-1" aria-hidden="true"><img src="assets/gg/1786705348611.jpg" alt="" loading="lazy"/></a>
         <div class="wk-text">
           <p class="wp-no">04 — LLM systems · hybrid RAG</p>
@@ -152,7 +166,7 @@
           <p class="wp-acts"><a class="link" href="project-groundeddocs-case-study.html">Case study</a><a class="link" href="https://github.com/ChedyKorbi/GroundedDocs" target="_blank" rel="noopener">GitHub ↗</a></p>
         </div>
       </article>
-      <article class="wk wk-pair wk-float" data-cursor="Open">
+      <article class="wk wk-pair wk-float" data-cursor="Open" style="--acc:#e9c46a" data-shape="coins" data-tone="#e9c46a">
         <a class="wp-media" href="project-finsight-case-study.html" tabindex="-1" aria-hidden="true"><video src="assets/finsight/loop.mp4" poster="assets/finsight/loop-poster.jpg" muted loop playsinline preload="none"></video></a>
         <div class="wk-text">
           <p class="wp-no">05 — Fintech · team lead, AI/ML</p>
@@ -163,7 +177,7 @@
           <p class="wp-acts"><a class="link" href="project-finsight-case-study.html">Case study</a></p>
         </div>
       </article>
-      <article class="wk wk-pair" data-cursor="Open">
+      <article class="wk wk-pair" data-cursor="Open" style="--acc:#7db9ff" data-shape="report" data-tone="#7db9ff" data-screen="assets/metal/report-screen.jpg">
         <a class="wp-media" href="project-intelligent-report-generator-case-study.html" tabindex="-1" aria-hidden="true"><img src="assets/models.png" alt="" loading="lazy" style="opacity:.42;object-position:right center"/><img class="xpm-float xpm-win" style="width:74%;right:auto;left:13%;bottom:11%" src="assets/sic2.png" alt="" loading="lazy"/></a>
         <div class="wk-text">
           <p class="wp-no">06 — Multimodal AI · Samsung Innovation Campus</p>
@@ -174,7 +188,7 @@
           <p class="wp-acts"><a class="link" href="project-intelligent-report-generator-case-study.html">Case study</a></p>
         </div>
       </article>
-      <article class="wk wk-pair wk-float" data-cursor="Open">
+      <article class="wk wk-pair wk-float" data-cursor="Open" style="--acc:#ffb04a" data-shape="burger" data-tone="#ffb04a" data-crop=".079 .083 .5875 .735">
         <a class="wp-media" href="project-burgervision-case-study.html" tabindex="-1" aria-hidden="true"><video style="object-position:18% center" src="assets/burger/loop.mp4" poster="assets/burger/loop-poster.jpg" muted loop playsinline preload="none"></video></a>
         <div class="wk-text">
           <p class="wp-no">07 — Computer vision · real-time, offline</p>
@@ -191,6 +205,7 @@
   <!-- 03 MORE BUILDS: hover previews -->
   <section class="more" id="more" aria-labelledby="more-title" data-field="stars" data-hud="Builds">
     <div class="more-head">
+      <canvas class="metal more-metal" data-metal="drone" data-zone=".more-head" aria-hidden="true"></canvas>
       <h2 id="more-title" class="display" data-split>More <em>builds</em></h2>
       <p>Client work and smaller systems: web, mobile, IoT and AI.</p>
     </div>
@@ -621,6 +636,7 @@
     </dl>
     <div class="about-grid">
       <div class="about-side">
+        <figure class="hero-portrait"><div class="hp-frame"><img src="assets/chedy-portrait.jpg" width="432" height="432" loading="lazy" alt="Portrait of Chedy Korbi"/></div></figure>
         <dl class="facts">
           <div><dt>Based in</dt><dd>La Marsa, Tunis<br/>Open to remote</dd></div>
           <div><dt>Studying</dt><dd>Engineering, Big Data &amp; AI<br/>Polytech International</dd></div>
@@ -641,6 +657,7 @@
 
   <!-- 11 CONTACT: the portal ring -->
   <section class="contact" id="contact" aria-labelledby="contact-title" data-field="ring" data-hud="Contact">
+    <canvas class="metal contact-metal" data-metal="drop" data-zone=".contact" aria-hidden="true"></canvas>
     <p class="kicker">Hiring a product-minded AI engineer who can also lead the build, or need a product made?</p>
     <h2 id="contact-title" class="contact-title" data-split>Have an idea? <em>Let's build it.</em></h2>
     <a class="mail" href="mailto:chedykorbi2021@gmail.com?subject=Hello%20Chedy" data-magnetic data-cursor="Write"><span data-scramble>chedykorbi2021@gmail.com</span><i>↗</i></a>

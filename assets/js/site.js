@@ -69,6 +69,9 @@
   $$('.hn-line', name).forEach(l => { l.innerHTML = [...l.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
   const chars = $$('.hero-name .ch');
 
+  /* the name is drawn in metal over these letters; if the metal never arrives, the letters show themselves */
+  setTimeout(() => { if (!root.classList.contains('metal-on')) root.classList.add('metal-off'); }, 4000);
+
   /* manifesto into words */
   const mfText = $('[data-words]');
   if (mfText) mfText.innerHTML = mfText.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
@@ -95,6 +98,7 @@
   /* ---------- loader and intro ---------- */
   const loader = $('.loader');
   const intro = () => {
+    root.classList.add('intro'); // the metal name waits for this
     const claim = $('.hero-claim');
     if (motion) {
       G.fromTo(chars, { yPercent: 115, rotateX: -70, opacity: 0 }, { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.5, ease: 'expo.out', stagger: 0.045, delay: 0.05 });
@@ -421,20 +425,20 @@
     if (!motion) return;
     const mm = G.matchMedia();
     mm.add('(min-width: 761px)', () => {
-      // leaving the hero: the copy drifts up and fades, the portrait slides slower than the page
+      // leaving the hero: the copy drifts up and fades while the metal name comes apart (metal.js)
       G.to('.hero-copy', { y: -90, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '70% top', scrub: 0.6 } });
-      G.to('.hero-portrait', { y: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
-      G.fromTo('.hp-frame img', { scale: 1.06 }, { scale: 1.16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+      G.fromTo('.hp-frame img', { scale: 1.06 }, { scale: 1.16, ease: 'none', scrollTrigger: { trigger: '.about-side', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       // projects: each frame opens from a narrow window as it rises, the picture inside drifts slower than the page,
       // and the right-hand column floats a little against the left
-      $$('.wk').forEach(c => {
+      const cards = !root.classList.contains('reel-on'); // the film-style stage in metal.js moves the projects itself
+      if (cards) $$('.wk').forEach(c => {
         const m = $('.wp-media', c), pic = $('.wp-media > video, .wp-media > img:first-child', c);
         G.fromTo(m, { clipPath: 'inset(16% 12% 16% 12% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none',
           scrollTrigger: { trigger: c, start: 'top 98%', end: 'top 40%', scrub: 0.9 } });
         pic && G.fromTo(pic, { yPercent: -7, scale: 1.28 }, { yPercent: 7, scale: 1.1, ease: 'none',
           scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: 0.9 } });
       });
-      $$('.wk-float').forEach(c => G.fromTo(c, { y: 90 }, { y: -90, ease: 'none',
+      if (cards) $$('.wk-float').forEach(c => G.fromTo(c, { y: 90 }, { y: -90, ease: 'none',
         scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
       // the spines rise at different speeds and level out into one shelf
       shs.forEach((li, i) => G.fromTo(li, { y: 50 + ((i * 7) % 11) * 16 }, { y: 0, ease: 'none',
