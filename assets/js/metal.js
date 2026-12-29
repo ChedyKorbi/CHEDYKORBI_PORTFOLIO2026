@@ -114,7 +114,7 @@ const load = name => {
 /* ---------- a window onto the metal ---------- */
 const LOOK = { screen: [-.16, .07, .02, 1, 0], // resting angle, sway, tilt, size, how much of the field's colour the metal takes
   name: [-.10, .10, .03, 1, 0], drop: [0, 0, 0, .95, 0], flask: [0, .7, .12, 1.02, .1], burger: [0, .7, .10, .98, .5], coins: [.45, .45, .12, .98, .6],
-  lungs: [-.25, .5, .06, 1.02, .35], hoop: [-.3, .6, .20, 1.0, .5], car: [.35, .6, .26, .92, .5], pages: [-.35, .45, .08, 1, .2], drone: [.4, .7, .30, .92, .2], report: [-.35, .45, .06, 1, .2]
+  lungs: [-.25, .5, .06, 1.02, .35], hoop: [-.3, .6, .20, 1.0, .5], car: [.35, .6, .26, .92, .5], pages: [-.35, .45, .08, 1, .2], volute: [-.35, .55, .12, 1.0, .3], drone: [.4, .7, .30, .92, .2], report: [-.35, .45, .06, 1, .2]
 };
 const make = cv => {
   const d = cv.dataset, L = MAXL;

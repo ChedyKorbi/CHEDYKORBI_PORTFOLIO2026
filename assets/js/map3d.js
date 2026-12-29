@@ -17,6 +17,8 @@ const PROJECTS = [
     tags: 'fraud credit forecasting calibration tabular xgboost lightgbm explainability llm agents fastapi springboot python' },
   { name: 'RaceDeck', href: 'project-racedeck-case-study.html', ev: '8 of 11 models passed', main: 1,
     tags: 'f1 sports simulation forecasting tabular mlops mlflow fastapi docker python' },
+  { name: 'Volute', href: 'project-volute-case-study.html', ev: 'wrong bench verdicts from 38 to 1', main: 1,
+    tags: 'llm agents rag retrieval embeddings citations evaluation maintenance mcp safety tabular fastapi nextjs python' },
   { name: 'SENTINEL', href: 'project-sentinel-case-study.html', ev: 'safety rules at 20 Hz on the device', main: 0,
     tags: 'iot esp32 edge safety llm agents realtime fastapi cpp' },
   { name: 'Report Generator', href: 'project-intelligent-report-generator-case-study.html', ev: 'capstone 95.5%, 4th place', main: 0,
@@ -60,7 +62,7 @@ const SYN = {
   agentic: 'llm agents', langchain: 'llm rag', openai: 'llm', 'generative ai': 'llm', chat: 'llm nlp', copilot: 'llm', 'x-ray': 'clinical vision', xray: 'clinical vision', radiology: 'clinical vision',
   app: 'mobile web', apps: 'mobile web', ios: 'mobile flutter', kotlin: 'android mobile', react: 'web nextjs', frontend: 'web nextjs', backend: 'fastapi springboot', api: 'fastapi', java: 'springboot android',
   'full-stack': 'web', website: 'web', saas: 'web', dashboard: 'web', freelance: 'mobile web ecommerce', client: 'mobile web ecommerce', drone: 'iot edge safety', robotics: 'iot edge',
-  bank: 'fraud credit', banking: 'fraud credit', loan: 'credit', anomaly: 'fraud',
+  bank: 'fraud credit', banking: 'fraud credit', loan: 'credit', anomaly: 'fraud maintenance', maintenance: 'maintenance', industrial: 'maintenance safety', industry: 'maintenance safety', factory: 'maintenance safety', machine: 'maintenance', mcp: 'mcp agents', langgraph: 'agents llm',
   security: 'security', 'real-time': 'realtime', realtime: 'realtime', safety: 'safety', python: 'python', 'c++': 'cpp', spring: 'springboot', nextjs: 'nextjs'
 };
 
