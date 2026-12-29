@@ -305,7 +305,7 @@
 
   /* ---------- posters: a shelf of spines, one of them open. Only transform and clip-path move ---------- */
   const shelf = $('.shelf'), shs = $$('.sh'), SH_GAP = 6, SH_CAP = 54; // SH_CAP: room for the line under the open poster
-  let shCur = 3, shDealt = reduce;
+  let shCur = 0, shDealt = reduce; // sorted by importance: the first one is open
   const drawShelf = () => {
     const W = shelf.clientWidth, n = shs.length, row = desk.matches;
     let pw = W, s = 52;
