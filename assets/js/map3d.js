@@ -6,7 +6,7 @@
 
 const PROJECTS = [
   { name: 'GroundedDocs', href: 'project-groundeddocs-case-study.html', ev: '96.3% faithfulness', main: 1,
-    tags: 'rag llm retrieval embeddings bm25 reranking citations evaluation nlp fastapi docker python' },
+    tags: 'rag llm retrieval embeddings bm25 reranking citations evaluation nlp mcp security agents fastapi docker python' },
   { name: 'CourtVision', href: 'project-courtvision-case-study.html', ev: '0.695 ft median court error', main: 1,
     tags: 'vision detection tracking yolo homography vlm pytorch tensorrt sports realtime fastapi python' },
   { name: 'BurgerVision', href: 'project-burgervision-case-study.html', ev: '26/28 verdicts, zero false approvals', main: 1,
